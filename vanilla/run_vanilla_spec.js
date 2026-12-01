@@ -1,0 +1,300 @@
+/*
+ * Vanilla 1.20.4 acceptance runner (no plugins, no mods).
+ *
+ *   node vanilla/run_vanilla_spec.js specs/full_adder.json
+ *
+ * Same spec format as run_spec.js, but:
+ *   - blocks are placed with RCON /setblock instead of WorldEdit //paste
+ *   - time is controlled with /tick freeze + /tick step instead of /radvance
+ *   - outputs are read through mineflayer block state properties
+ *
+ * Exit codes: 0 = truth table matched, 1 = mismatch, 2 = harness error.
+ */
+
+const fs = require('fs')
+const path = require('path')
+const mineflayer = require('mineflayer')
+const Vec3 = require('vec3')
+const { Rcon } = require('./rcon')
+const { loadSchematic, isAir, blockName, withProperty } = require('./schem')
+
+const HOST = process.env.VANILLA_HOST || '127.0.0.1'
+const PORT = Number(process.env.VANILLA_PORT || 25565)
+const RCON_PORT = Number(process.env.VANILLA_RCON_PORT || 25575)
+const RCON_PASSWORD = process.env.VANILLA_RCON_PASSWORD || 'redforge'
+
+const SPEC_PATH = process.argv[2]
+if (!SPEC_PATH) {
+  console.error('usage: node vanilla/run_vanilla_spec.js <spec.json> [--base x,y,z]')
+  process.exit(2)
+}
+
+const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'))
+const schemPath = path.isAbsolute(spec.schematic)
+  ? spec.schematic
+  : path.join(__dirname, '..', 'schems', spec.schematic)
+
+// Base is the schematic origin. Put it far from spawn so nothing interferes.
+let BASE = { x: 1000, y: -60, z: 1000 }
+const baseArg = process.argv.indexOf('--base')
+if (baseArg > 0) {
+  const [x, y, z] = process.argv[baseArg + 1].split(',').map(Number)
+  BASE = { x, y, z }
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const boolOf = (v) => v === true || v === 'true'
+const say = (...a) => console.log(a.join(' '))
+
+// Placeholder that is replaced once we know the schematic size.
+let SCHEM = null
+
+const rcon = new Rcon({ host: HOST, port: RCON_PORT, password: RCON_PASSWORD })
+const bot = mineflayer.createBot({
+  host: HOST,
+  port: PORT,
+  username: `RFV${Date.now().toString(36).slice(-8)}`.slice(0, 16),
+  version: '1.20.4',
+  auth: 'offline',
+})
+
+bot.on('kicked', (r) => say('[kicked]', JSON.stringify(r)))
+bot.on('error', (e) => say('[error]', e.message))
+
+async function cmd(command) {
+  const reply = await rcon.send(command)
+  if (/^(Unknown|Incorrect|That position|Expected|Too many|Could not|Failed)/i.test(reply.trim())) {
+    throw new Error(`command failed: ${command} -> ${reply}`)
+  }
+  return reply
+}
+
+// Vanilla's /setblock reports "Could not set the block" when the target is
+// already in exactly that state (Level.setBlock returns false for no-ops), so
+// verify the state instead of trusting the reply.
+async function setBlock(pos, state) {
+  const { x, y, z } = typeof pos.x === 'number' ? pos : { x: pos[0], y: pos[1], z: pos[2] }
+  const reply = await rcon.send(`setblock ${x} ${y} ${z} ${state} replace`)
+  if (/^Could not set the block$/i.test(reply.trim())) {
+    const check = await rcon.send(`execute if block ${x} ${y} ${z} ${state}`)
+    if (!/^Test passed$/i.test(check.trim())) {
+      throw new Error(`setblock ${x} ${y} ${z} ${state} failed -> ${reply} / ${check}`)
+    }
+  } else if (/^(Unknown|Incorrect|Expected|That position|Too many|Failed)/i.test(reply.trim())) {
+    throw new Error(`setblock ${x} ${y} ${z} ${state} failed -> ${reply}`)
+  }
+  return reply
+}
+
+function world(pos) {
+  return { x: BASE.x + pos[0], y: BASE.y + pos[1], z: BASE.z + pos[2] }
+}
+
+function stateAt(pos) {
+  const { x, y, z } = world(pos)
+  const s = SCHEM.blocks[x - BASE.x + (z - BASE.z) * SCHEM.width + (y - BASE.y) * SCHEM.width * SCHEM.length]
+  return s ? s.state : null
+}
+
+const SOLID_FIRST = new Set([
+  'stone',
+  'redstone_lamp',
+  'observer',
+  'piston',
+  'sticky_piston',
+  'redstone_block',
+  'target',
+  'iron_block',
+  'glass',
+  'smooth_stone',
+  'quartz_block',
+])
+
+function placementOrder() {
+  const solid = []
+  const rest = []
+  for (const b of SCHEM.blocks) {
+    if (isAir(b.state)) continue
+    const name = blockName(b.state)
+    if (SOLID_FIRST.has(name)) solid.push(b)
+    else rest.push(b)
+  }
+  const byY = (a, b) => a.y - b.y || a.z - b.z || a.x - b.x
+  solid.sort(byY)
+  rest.sort(byY)
+  return solid.concat(rest)
+}
+
+async function clearVolume() {
+  const x1 = BASE.x
+  const x2 = BASE.x + SCHEM.width - 1
+  const y1 = BASE.y
+  const y2 = BASE.y + SCHEM.height - 1
+  const z1 = BASE.z
+  const z2 = BASE.z + SCHEM.length - 1
+  // /fill caps at 32768 blocks; slice along x.
+  const step = 60
+  for (let x = x1; x <= x2; x += step) {
+    const xe = Math.min(x + step - 1, x2)
+    await cmd(`fill ${x} ${y1} ${z1} ${xe} ${y2} ${z2} minecraft:air replace`)
+  }
+}
+
+async function placeAll() {
+  const order = placementOrder()
+  let n = 0
+  for (const b of order) {
+    await setBlock(world([b.x, b.y, b.z]), b.state)
+    n++
+  }
+  return n
+}
+
+async function setLever(pos, desired) {
+  const base = stateAt(pos)
+  if (!base || blockName(base) !== 'lever') {
+    throw new Error(`input at ${pos} is not a lever (got ${base})`)
+  }
+  const want = withProperty(base, 'powered', desired ? 'true' : 'false')
+  await setBlock(world(pos), want)
+}
+
+function readValue(block, type) {
+  if (!block) return null
+  const p = block.getProperties ? block.getProperties() : {}
+  switch (type) {
+    case 'lit':
+      return boolOf(p.lit)
+    case 'powered':
+      return boolOf(p.powered)
+    case 'power':
+      return Number(p.power)
+    case 'block':
+      return block.name.replace(/^minecraft:/, '')
+    default:
+      throw new Error(`unknown output type: ${type}`)
+  }
+}
+
+async function readOutput(def) {
+  const w = world(def.pos)
+  // Boolean states are checked server-side: the client block cache can lag
+  // behind fast /tick step bursts, and the server answer is authoritative.
+  if (def.type === 'lit' || def.type === 'powered') {
+    const base = stateAt(def.pos)
+    if (!base) throw new Error(`no schematic block at output ${def.pos}`)
+    const isTrue = await rcon.send(
+      `execute if block ${w.x} ${w.y} ${w.z} ${withProperty(base, def.type, 'true')}`
+    )
+    const isFalse = await rcon.send(
+      `execute if block ${w.x} ${w.y} ${w.z} ${withProperty(base, def.type, 'false')}`
+    )
+    const t = /^Test passed$/i.test(isTrue.trim())
+    const f = /^Test passed$/i.test(isFalse.trim())
+    if (t && !f) return true
+    if (f && !t) return false
+    throw new Error(
+      `ambiguous state at ${JSON.stringify(w)} for ${def.type} (${base}) -> ${JSON.stringify({ isTrue, isFalse })}`
+    )
+  }
+
+  let last = '[missing]'
+  for (let i = 0; i < 10; i++) {
+    const block = bot.blockAt(new Vec3(w.x, w.y, w.z))
+    if (block) {
+      const v = readValue(block, def.type)
+      if (v !== null && String(v) !== 'NaN') return v
+      last = JSON.stringify({ name: block.name, props: block.getProperties() })
+    }
+    await sleep(100)
+  }
+  throw new Error(`could not read output at ${JSON.stringify(w)} (${last})`)
+}
+
+async function step(ticks) {
+  await cmd(`tick step ${ticks}`)
+  // `/tick step` only schedules the ticks; vanilla runs them at 20 TPS and the
+  // command returns immediately. Wait long enough for all of them to execute.
+  await sleep(ticks * 50 + 500)
+}
+
+;(async () => {
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('login timeout')), 30000)
+    bot.once('login', () => {
+      clearTimeout(timer)
+      resolve()
+    })
+  })
+  await rcon.connect()
+  SCHEM = await loadSchematic(schemPath)
+  say(`[schem] ${path.basename(schemPath)} ${SCHEM.width}x${SCHEM.height}x${SCHEM.length} dataVersion=${SCHEM.dataVersion}`)
+
+  await cmd('gamerule doDaylightCycle false')
+  await cmd('gamerule randomTickSpeed 0')
+  await cmd('gamerule doMobSpawning false')
+  await cmd('gamerule doWeatherCycle false')
+  await cmd('time set noon')
+  await cmd('weather clear')
+
+  const x1 = BASE.x
+  const x2 = BASE.x + SCHEM.width - 1
+  const z1 = BASE.z
+  const z2 = BASE.z + SCHEM.length - 1
+  await cmd(`forceload add ${x1} ${z1} ${x2} ${z2}`)
+
+  const mid = world([Math.floor(SCHEM.width / 2), SCHEM.height + 6, Math.floor(SCHEM.length / 2)])
+  await cmd(`tp ${bot.username} ${mid.x} ${mid.y} ${mid.z}`)
+  await sleep(1500)
+  await bot.waitForChunksToLoad()
+
+  await cmd('tick freeze')
+  say('[tick] frozen')
+
+  const results = []
+  for (const [index, testCase] of (spec.cases || []).entries()) {
+    await clearVolume()
+    const placed = await placeAll()
+    await step(spec.settleTicks ?? 20)
+    for (const [name, def] of Object.entries(spec.inputs || {})) {
+      const want = testCase.inputs[name]
+      if (want === undefined) throw new Error(`case ${index} missing input ${name}`)
+      await setLever(def.pos, Boolean(want))
+    }
+    await step(spec.advanceTicks ?? 10)
+    const actual = {}
+    const mismatches = []
+    for (const [name, def] of Object.entries(spec.outputs || {})) {
+      const value = await readOutput(def)
+      const expected = testCase.expect[name]
+      actual[name] = value
+      if (value !== expected) mismatches.push({ name, expected, actual: value })
+    }
+    const pass = mismatches.length === 0
+    results.push({ case: index, inputs: testCase.inputs, actual, pass, placed })
+    say(
+      `[case] #${index} ${JSON.stringify(testCase.inputs)} -> ${JSON.stringify(actual)}` +
+        `${pass ? ' PASS' : ` FAIL ${JSON.stringify(mismatches)}`}`
+    )
+  }
+
+  await cmd('tick unfreeze')
+  await cmd(`forceload remove ${x1} ${z1} ${x2} ${z2}`)
+
+  const passed = results.filter((r) => r.pass).length
+  const ok = results.length > 0 && passed === results.length
+  say(`[result] ${ok ? 'PASS' : 'FAIL'} ${passed}/${results.length}`)
+  say(`[json] ${JSON.stringify({ name: spec.name, passed, total: results.length, ok })}`)
+
+  rcon.close()
+  bot.quit()
+  setTimeout(() => process.exit(ok ? 0 : 1), 300)
+})().catch(async (e) => {
+  say('[fatal]', e.stack || e.message)
+  try {
+    await cmd('tick unfreeze')
+  } catch {}
+  rcon.close()
+  bot.quit()
+  setTimeout(() => process.exit(2), 300)
+})

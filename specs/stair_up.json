@@ -1,0 +1,19 @@
+{
+  "name": "stair_up",
+  "schematic": "stair_up.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 10,
+  "inputs": {
+    "A": { "type": "lever", "pos": [0, 1, 1] }
+  },
+  "outputs": {
+    "MID": { "type": "power", "pos": [2, 2, 1] },
+    "TOP": { "type": "power", "pos": [3, 3, 1] },
+    "Y": { "type": "lit", "pos": [4, 3, 1] }
+  },
+  "cases": [
+    { "inputs": { "A": false }, "expect": { "MID": 0, "TOP": 0, "Y": false } },
+    { "inputs": { "A": true }, "expect": { "MID": 14, "TOP": 13, "Y": true } }
+  ]
+}

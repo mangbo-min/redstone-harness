@@ -1,0 +1,20 @@
+{
+  "name": "nand",
+  "schematic": "nand.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 10,
+  "inputs": {
+    "A": { "type": "lever", "pos": [9, 1, 10] },
+    "B": { "type": "lever", "pos": [9, 1, 12] }
+  },
+  "outputs": {
+    "Y": { "type": "lit", "pos": [29, 1, 11] }
+  },
+  "cases": [
+    { "inputs": { "A": false, "B": false }, "expect": { "Y": true } },
+    { "inputs": { "A": true, "B": false }, "expect": { "Y": true } },
+    { "inputs": { "A": false, "B": true }, "expect": { "Y": true } },
+    { "inputs": { "A": true, "B": true }, "expect": { "Y": false } }
+  ]
+}

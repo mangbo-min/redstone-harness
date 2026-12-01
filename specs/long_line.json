@@ -1,0 +1,17 @@
+{
+  "name": "long_line",
+  "schematic": "long_line.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 20,
+  "inputs": {
+    "A": { "type": "lever", "pos": [1, 1, 4] }
+  },
+  "outputs": {
+    "Y": { "type": "lit", "pos": [37, 1, 4] }
+  },
+  "cases": [
+    { "inputs": { "A": false }, "expect": { "Y": false } },
+    { "inputs": { "A": true }, "expect": { "Y": true } }
+  ]
+}

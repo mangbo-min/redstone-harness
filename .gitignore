@@ -1,0 +1,20 @@
+# MCHPRS binary (download the v0.5.3 release for Minecraft 1.20.4)
+mchprs.exe
+mchprs
+
+# Generated worlds and logs
+world/
+logs/
+*.log
+server.err
+server.out
+
+# Node dependencies
+node_modules/
+npm-debug.log*
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

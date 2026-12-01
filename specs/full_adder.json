@@ -1,0 +1,26 @@
+{
+  "name": "full_adder",
+  "schematic": "full_adder.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 600,
+  "inputs": {
+    "A": { "type": "lever", "pos": [1, 1, 30] },
+    "B": { "type": "lever", "pos": [1, 1, 48] },
+    "CIN": { "type": "lever", "pos": [119, 1, 60] }
+  },
+  "outputs": {
+    "SUM": { "type": "lit", "pos": [211, 1, 32] },
+    "COUT": { "type": "lit", "pos": [91, 1, 72] }
+  },
+  "cases": [
+    { "inputs": { "A": false, "B": false, "CIN": false }, "expect": { "SUM": false, "COUT": false } },
+    { "inputs": { "A": false, "B": false, "CIN": true }, "expect": { "SUM": true, "COUT": false } },
+    { "inputs": { "A": false, "B": true, "CIN": false }, "expect": { "SUM": true, "COUT": false } },
+    { "inputs": { "A": false, "B": true, "CIN": true }, "expect": { "SUM": false, "COUT": true } },
+    { "inputs": { "A": true, "B": false, "CIN": false }, "expect": { "SUM": true, "COUT": false } },
+    { "inputs": { "A": true, "B": false, "CIN": true }, "expect": { "SUM": false, "COUT": true } },
+    { "inputs": { "A": true, "B": true, "CIN": false }, "expect": { "SUM": false, "COUT": true } },
+    { "inputs": { "A": true, "B": true, "CIN": true }, "expect": { "SUM": true, "COUT": true } }
+  ]
+}

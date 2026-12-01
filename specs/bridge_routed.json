@@ -1,0 +1,33 @@
+{
+  "name": "bridge_routed",
+  "schematic": "routed_bridge.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 10,
+  "inputs": {
+    "L": { "type": "lever", "pos": [1, 1, 10] },
+    "U": { "type": "lever", "pos": [8, 1, 1] }
+  },
+  "outputs": {
+    "LL": { "type": "lit", "pos": [11, 1, 10] },
+    "UL": { "type": "lit", "pos": [8, 1, 17] }
+  },
+  "cases": [
+    {
+      "inputs": { "L": false, "U": false },
+      "expect": { "LL": false, "UL": false }
+    },
+    {
+      "inputs": { "L": true, "U": false },
+      "expect": { "LL": true, "UL": false }
+    },
+    {
+      "inputs": { "L": false, "U": true },
+      "expect": { "LL": false, "UL": true }
+    },
+    {
+      "inputs": { "L": true, "U": true },
+      "expect": { "LL": true, "UL": true }
+    }
+  ]
+}

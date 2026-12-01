@@ -1,0 +1,17 @@
+{
+  "name": "redstone-harness",
+  "version": "0.2.0-m3b",
+  "private": true,
+  "description": "Behavioural test bench for RedForge: run real Minecraft circuits on MCHPRS and the official 1.20.4 server.",
+  "license": "MIT",
+  "author": "RedForge contributors",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node run_all.js",
+    "test:vanilla": "node vanilla/run_vanilla_spec.js specs/full_adder.json",
+    "test:features": "node vanilla/features.js"
+  },
+  "dependencies": {
+    "mineflayer": "^4.39.0"
+  }
+}

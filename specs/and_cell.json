@@ -1,0 +1,23 @@
+{
+  "name": "and_cell",
+  "schematic": "and_cell.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 10,
+  "inputs": {
+    "A": { "type": "lever", "pos": [0, 1, 2] },
+    "B": { "type": "lever", "pos": [0, 1, 4] }
+  },
+  "outputs": {
+    "Y": { "type": "lit", "pos": [9, 1, 3] },
+    "TA": { "type": "lit", "pos": [3, 1, 2] },
+    "TB": { "type": "lit", "pos": [3, 1, 4] },
+    "TC": { "type": "lit", "pos": [7, 1, 3] }
+  },
+  "cases": [
+    { "inputs": { "A": false, "B": false }, "expect": { "Y": false, "TA": true, "TB": true, "TC": false } },
+    { "inputs": { "A": false, "B": true }, "expect": { "Y": false, "TA": true, "TB": false, "TC": false } },
+    { "inputs": { "A": true, "B": false }, "expect": { "Y": false, "TA": false, "TB": true, "TC": false } },
+    { "inputs": { "A": true, "B": true }, "expect": { "Y": true, "TA": false, "TB": false, "TC": true } }
+  ]
+}

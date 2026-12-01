@@ -1,0 +1,21 @@
+{
+  "name": "and_cell_broken",
+  "schematic": "and_cell_broken.schem",
+  "expect": "fail",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 10,
+  "inputs": {
+    "A": { "type": "lever", "pos": [0, 1, 2] },
+    "B": { "type": "lever", "pos": [0, 1, 4] }
+  },
+  "outputs": {
+    "Y": { "type": "lit", "pos": [9, 1, 3] }
+  },
+  "cases": [
+    { "inputs": { "A": false, "B": false }, "expect": { "Y": false } },
+    { "inputs": { "A": false, "B": true }, "expect": { "Y": false } },
+    { "inputs": { "A": true, "B": false }, "expect": { "Y": false } },
+    { "inputs": { "A": true, "B": true }, "expect": { "Y": true } }
+  ]
+}

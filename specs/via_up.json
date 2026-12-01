@@ -1,0 +1,20 @@
+{
+  "name": "via_up",
+  "schematic": "via_up.schem",
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 10,
+  "inputs": {
+    "A": { "type": "lever", "pos": [0, 1, 2] }
+  },
+  "outputs": {
+    "Y": { "type": "lit", "pos": [4, 4, 2] },
+    "T1": { "type": "lit", "pos": [2, 2, 2] },
+    "T2": { "type": "lit", "pos": [2, 4, 2] },
+    "DUMMY": { "type": "power", "pos": [1, 4, 1] }
+  },
+  "cases": [
+    { "inputs": { "A": false }, "expect": { "Y": false, "T1": true, "T2": false, "DUMMY": 0 } },
+    { "inputs": { "A": true }, "expect": { "Y": true, "T1": false, "T2": true, "DUMMY": 0 } }
+  ]
+}
