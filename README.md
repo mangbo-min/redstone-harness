@@ -6,7 +6,8 @@ explicitly, and asserts block states against a truth table. The same
 schematics are replayed on the official Minecraft 1.20.4 server through RCON
 for the final verdict.
 
-This is a **separate repository** from `redforge` (the compiler), normally
+This is a **separate repository** from
+[`redforge`](https://github.com/mangbo-min/redforge) (the compiler), normally
 checked out as a sibling directory. Keep it that way: the harness intentionally
 has no dependency on the compiler internals, so it can catch a wiring bug that
 the Rust model believes is fine. It answers one question:
