@@ -1,5 +1,7 @@
 # Redstone harness
 
+[![Lint](https://github.com/mangbo-min/redstone-harness/actions/workflows/lint.yml/badge.svg)](https://github.com/mangbo-min/redstone-harness/actions/workflows/lint.yml)
+
 A small, independent test bench for **real** redstone behaviour. It loads a
 Sponge `.schem` into MCHPRS, drives levers with mineflayer, advances ticks
 explicitly, and asserts block states against a truth table. The same

@@ -1,0 +1,29 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check run_all.js
+          node --check run_spec.js
+          node --check vanilla/rcon.js
+          node --check vanilla/schem.js
+          node --check vanilla/run_vanilla_spec.js
+          node --check vanilla/features.js
+
+      - name: Validate spec JSON
+        run: |
+          node -e "const fs=require('fs'); for (const f of fs.readdirSync('specs')) { if (f.endsWith('.json')) JSON.parse(fs.readFileSync('specs/'+f)); } console.log('specs ok')"
