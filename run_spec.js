@@ -120,7 +120,17 @@ async function paste(base, settleTicks) {
   bot.chat('/rtps 0')
   bot.chat('/gamemode creative')
   await sleep(300)
-  bot.chat('/plot middle')
+  const originRaw =
+    process.env.RF_ORIGIN ||
+    (Array.isArray(spec.origin) ? spec.origin.join(',') : null)
+  if (originRaw) {
+    // Large auto-generated boards exceed MCHPRS's default plot region; a spec
+    // can pin a clean origin instead. Coordinates are absolute.
+    const [x, y, z] = originRaw.split(',').map(Number)
+    bot.chat(`/tp ${x} ${y} ${z}`)
+  } else {
+    bot.chat('/plot middle')
+  }
   await sleep(500)
   if (!(await waitGround())) throw new Error('bot never reached the ground')
 

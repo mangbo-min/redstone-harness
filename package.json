@@ -1,6 +1,6 @@
 {
   "name": "redstone-harness",
-  "version": "0.2.0-m3b",
+  "version": "0.2.0-m3c",
   "private": true,
   "description": "Behavioural test bench for RedForge: run real Minecraft circuits on MCHPRS and the official 1.20.4 server.",
   "license": "MIT",

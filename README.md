@@ -17,9 +17,11 @@ the Rust model believes is fine. It answers one question:
 > Can we prove that a generated circuit actually works, instead of trusting a
 > picture or a paper design?
 
-The M3-b milestone is the first time the answer is yes for a generated circuit:
-a 1-bit full adder made of nine real NAND cells passes 8/8 input combinations
-on the official 1.20.4 server.
+M3-b proved the answer for one hand-placed circuit: a 1-bit full adder made of
+nine real NAND cells passes 8/8 input combinations on the official 1.20.4
+server. M3-c proves it for circuits nobody laid out by hand: `xor1`, `parity3`
+and `full_adder` are lowered to NAND, placed and routed automatically by the
+compiler, and all three pass on vanilla.
 
 ## Status
 
@@ -41,7 +43,10 @@ Proven working:
 | `long_line` | 35-block routed line with inserted repeaters | PASS 2/2 |
 | `fanout` | one lever driving two lamps through a routed tree | PASS 2/2 |
 | `nand_cell` | `CellTemplate::nand()` (6×5) on its own | PASS 4/4 (MCHPRS + vanilla) |
-| `full_adder` | nine real NAND cells wired by the router | PASS 8/8 (MCHPRS + vanilla) |
+| `full_adder` | nine real NAND cells wired by the router, hand-placed | PASS 8/8 (MCHPRS + vanilla) |
+| `auto_xor1` | DSL → NAND → auto layout/routing (4 gates) | PASS 4/4 (MCHPRS + vanilla) |
+| `auto_parity3` | DSL → NAND → auto layout/routing (8 gates) | PASS 8/8 (MCHPRS + vanilla) |
+| `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (MCHPRS + vanilla) |
 
 The two negative controls are the important part: a harness that only ever says
 PASS is useless. If a deliberately broken circuit passes, the harness is wrong.
@@ -67,6 +72,13 @@ circuit: nine `CellTemplate::nand()` instances and eight multi-sink nets, run
 through all 8 input combinations. It exercises port access, long routes,
 bridge-level repeaters and fan-out at once. Both are also checked on the
 official 1.20.4 server.
+
+`auto_xor1`, `auto_parity3` and `auto_full_adder` are the M3-c acceptance
+circuits. Nothing about their geometry is hand-written: the compiler lowers the
+DSL to NAND, places the cells, routes every net with a deterministic maze
+router, and this harness replays the result on both MCHPRS and vanilla. They
+prove that the automatic backend produces real redstone, not just a plausible
+file.
 
 Two vanilla facts changed the cell design late in M3-b:
 
@@ -114,6 +126,11 @@ node run_spec.js specs\and_cell.json
 node vanilla\run_vanilla_spec.js specs\full_adder.json
 node vanilla\run_vanilla_spec.js specs\nand_cell.json
 
+# M3-c: auto-generated boards, each at its own clean base
+node vanilla\run_vanilla_spec.js specs\auto_xor1.json      --base 5000,-60,5000
+node vanilla\run_vanilla_spec.js specs\auto_parity3.json   --base 6000,-60,6000
+node vanilla\run_vanilla_spec.js specs\auto_full_adder.json --base 4000,-60,4000
+
 # official 1.20.4: quasi-connectivity, update order, 0-tick, burnout, lock
 node vanilla\features.js
 
@@ -126,6 +143,10 @@ python gen_via.py
 python gen_bridge.py
 ```
 
+`--base x,y,z` overrides the default origin (`1000,-60,1000`). Use a fresh base
+per board: the runner clears a four-block margin around the schematic, but a
+large older board can still leave blocks further out.
+
 The Rust-generated bridge and NAND are produced from the main repo:
 
 ```powershell
@@ -137,6 +158,9 @@ cargo run -p redforge-core --example physical_long_line -- ..\redstone-harness\s
 cargo run -p redforge-core --example physical_fanout -- ..\redstone-harness\schems\fanout.schem
 cargo run -p redforge-core --example physical_nand_cell -- ..\redstone-harness\schems\nand_cell.schem
 cargo run -p redforge-core --example physical_full_adder -- ..\redstone-harness\schems\full_adder.schem
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\xor1.rf ..\redstone-harness\schems\auto_xor1.schem ..\redstone-harness\specs\auto_xor1.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\parity3.rf ..\redstone-harness\schems\auto_parity3.schem ..\redstone-harness\specs\auto_parity3.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\full_adder.rf ..\redstone-harness\schems\auto_full_adder.schem ..\redstone-harness\specs\auto_full_adder.json
 ```
 
 `run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness
@@ -237,6 +261,11 @@ These matter for M3-b, not just for the harness.
 - `run_vanilla_spec.js` waits `ticks * 50 ms` because `/tick step` schedules
   ticks and returns immediately. Do not shorten that wait: a lamp turns off
   after a few ticks, and reading too early reports stale state.
+- `run_vanilla_spec.js` clears the schematic box plus a four-block margin,
+  because blocks left by an earlier, larger board can touch the new one and
+  change its behaviour. This was a real false negative in M3-c: a stale 77-long
+  board one block outside `z` pulled a channel high, and the same schematic went
+  from 6/8 to 8/8 once the margin was cleared.
 - The harness drives levers and reads block states; it does not yet measure
   exact per-tick delays or pulses with a scope.
 

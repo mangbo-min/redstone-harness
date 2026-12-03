@@ -68,14 +68,21 @@ async function ensureServer() {
   if (files.length === 0) throw new Error('no specs found')
 
   const outcomes = []
-  for (const file of files) {
+  for (const [index, file] of files.entries()) {
     const specPath = path.join(SPEC_DIR, file)
     const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'))
     const expect = spec.expect || 'pass'
-    console.log(`\n===== ${file} (expect ${expect}) =====`)
+    // Give every spec its own empty patch of the flat world. Reusing one origin
+    // lets a large board leave blocks outside the next board's air box, which
+    // can couple to an edge and produce flaky results. MCHPRS plots are 512
+    // wide; keep 100 blocks of margin so a 250-block board stays inside one
+    // plot (pasting across a plot boundary silently loses blocks).
+    const origin = `${612 + 512 * (index % 8)},80,${612 + 512 * Math.floor(index / 8)}`
+    console.log(`\n===== ${file} (expect ${expect}, origin ${origin}) =====`)
     const r = spawnSync(process.execPath, [path.join(ROOT, 'run_spec.js'), specPath], {
       cwd: ROOT,
       stdio: 'inherit',
+      env: { ...process.env, RF_ORIGIN: origin },
     })
     // run_spec: 0 = matched, 1 = mismatch, 2 = harness error.
     const actual = r.status === 0 ? 'pass' : r.status === 1 ? 'fail' : 'error'

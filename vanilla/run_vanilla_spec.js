@@ -126,14 +126,19 @@ function placementOrder() {
 }
 
 async function clearVolume() {
-  const x1 = BASE.x
-  const x2 = BASE.x + SCHEM.width - 1
-  const y1 = BASE.y
-  const y2 = BASE.y + SCHEM.height - 1
-  const z1 = BASE.z
-  const z2 = BASE.z + SCHEM.length - 1
-  // /fill caps at 32768 blocks; slice along x.
-  const step = 60
+  // Clear a margin around the schematic too. A previous, larger board at the
+  // same base can leave blocks just outside this schematic's box; those can
+  // touch its edge and silently change behaviour.
+  const M = 4
+  const x1 = BASE.x - M
+  const x2 = BASE.x + SCHEM.width - 1 + M
+  const y1 = BASE.y - 1
+  const y2 = BASE.y + SCHEM.height - 1 + 2
+  const z1 = BASE.z - M
+  const z2 = BASE.z + SCHEM.length - 1 + M
+  // /fill caps at 32768 blocks; slice along x so each slice stays under it.
+  const areaYZ = (y2 - y1 + 1) * (z2 - z1 + 1)
+  const step = Math.max(1, Math.min(60, Math.floor(32768 / areaYZ)))
   for (let x = x1; x <= x2; x += step) {
     const xe = Math.min(x + step - 1, x2)
     await cmd(`fill ${x} ${y1} ${z1} ${xe} ${y2} ${z2} minecraft:air replace`)
@@ -237,10 +242,11 @@ async function step(ticks) {
   await cmd('time set noon')
   await cmd('weather clear')
 
-  const x1 = BASE.x
-  const x2 = BASE.x + SCHEM.width - 1
-  const z1 = BASE.z
-  const z2 = BASE.z + SCHEM.length - 1
+  const M = 4
+  const x1 = BASE.x - M
+  const x2 = BASE.x + SCHEM.width - 1 + M
+  const z1 = BASE.z - M
+  const z2 = BASE.z + SCHEM.length - 1 + M
   await cmd(`forceload add ${x1} ${z1} ${x2} ${z2}`)
 
   const mid = world([Math.floor(SCHEM.width / 2), SCHEM.height + 6, Math.floor(SCHEM.length / 2)])

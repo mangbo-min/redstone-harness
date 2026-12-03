@@ -1,0 +1,146 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "expect": {
+        "cout[0]": false,
+        "sum[0]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "cin[0]": false
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": false,
+        "sum[0]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "cin[0]": false
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": false,
+        "sum[0]": true
+      },
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "cin[0]": false
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": true,
+        "sum[0]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "cin[0]": false
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": false,
+        "sum[0]": true
+      },
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "cin[0]": true
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": true,
+        "sum[0]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "cin[0]": true
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": true,
+        "sum[0]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "cin[0]": true
+      }
+    },
+    {
+      "expect": {
+        "cout[0]": true,
+        "sum[0]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "cin[0]": true
+      }
+    }
+  ],
+  "inputs": {
+    "a[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "b[0]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    },
+    "cin[0]": {
+      "pos": [
+        1,
+        1,
+        8
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "full_adder",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "cout[0]": {
+      "pos": [
+        238,
+        1,
+        5
+      ],
+      "type": "lit"
+    },
+    "sum[0]": {
+      "pos": [
+        238,
+        1,
+        2
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "schematic": "auto_full_adder.schem",
+  "settleTicks": 20
+}
