@@ -1,0 +1,55 @@
+{
+  "name": "register1",
+  "schematic": "register1.schem",
+  "origin": [1612, 80, 1612],
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 60,
+  "inputs": {
+    "clk[0]": { "type": "lever", "pos": [1, 1, 5] },
+    "d[0]": { "type": "lever", "pos": [1, 1, 2] },
+    "rst_n[0]": { "type": "lever", "pos": [1, 1, 8] }
+  },
+  "outputs": {
+    "q[0]": { "type": "lit", "pos": [174, 1, 2] }
+  },
+  "cases": [
+    {
+      "name": "capture 1 on rising edge, then 0",
+      "steps": [
+        { "inputs": { "rst_n[0]": false, "d[0]": false, "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "rst_n[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "d[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": false, "d[0]": false }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false, "d[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": true } }
+      ]
+    },
+    {
+      "name": "asynchronous reset dominates while clock is high",
+      "steps": [
+        { "inputs": { "rst_n[0]": false, "d[0]": true, "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "rst_n[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true, "d[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "rst_n[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "rst_n[0]": true, "d[0]": false }, "ticks": 200, "expect": { "q[0]": false } }
+      ]
+    },
+    {
+      "name": "holds through clock low while D toggles",
+      "steps": [
+        { "inputs": { "rst_n[0]": false, "d[0]": false, "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "rst_n[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "d[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": false, "d[0]": false }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "d[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "d[0]": false }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "dff_simple",
+  "schematic": "dff_simple.schem",
+  "origin": [1612, 80, 1612],
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 60,
+  "inputs": {
+    "clk[0]": { "type": "lever", "pos": [1, 1, 5] },
+    "d[0]": { "type": "lever", "pos": [1, 1, 2] }
+  },
+  "outputs": {
+    "q[0]": { "type": "lit", "pos": [158, 1, 2] }
+  },
+  "cases": [
+    {
+      "name": "load 0 then 1",
+      "steps": [
+        { "inputs": { "clk[0]": false, "d[0]": false }, "ticks": 60 },
+        { "inputs": { "clk[0]": true }, "ticks": 60, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false, "d[0]": true }, "ticks": 60, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 60, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": false, "d[0]": false }, "ticks": 60, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": true }, "ticks": 60, "expect": { "q[0]": false } }
+      ]
+    },
+    {
+      "name": "load 1 then hold with D toggling while clock low",
+      "steps": [
+        { "inputs": { "clk[0]": false, "d[0]": true }, "ticks": 60 },
+        { "inputs": { "clk[0]": true }, "ticks": 60, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": false, "d[0]": false }, "ticks": 60, "expect": { "q[0]": true } },
+        { "inputs": { "d[0]": true }, "ticks": 60, "expect": { "q[0]": true } },
+        { "inputs": { "d[0]": false }, "ticks": 60, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": true }, "ticks": 60, "expect": { "q[0]": false } }
+      ]
+    }
+  ]
+}

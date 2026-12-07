@@ -1,0 +1,45 @@
+{
+  "name": "counter1",
+  "schematic": "counter1.schem",
+  "origin": [1612, 80, 2100],
+  "resetEachCase": true,
+  "settleTicks": 20,
+  "advanceTicks": 200,
+  "inputs": {
+    "clk[0]": { "type": "lever", "pos": [1, 1, 2] },
+    "rst[0]": { "type": "lever", "pos": [1, 1, 5] }
+  },
+  "outputs": {
+    "q[0]": { "type": "lit", "pos": [222, 1, 2] }
+  },
+  "cases": [
+    {
+      "name": "sync reset then toggle every rising edge",
+      "steps": [
+        { "inputs": { "rst[0]": true, "clk[0]": false }, "ticks": 200 },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "rst[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": true } }
+      ]
+    },
+    {
+      "name": "sync reset takes effect on next rising edge",
+      "steps": [
+        { "inputs": { "rst[0]": true, "clk[0]": false }, "ticks": 200 },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "rst[0]": false }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "rst[0]": true }, "ticks": 200, "expect": { "q[0]": true } },
+        { "inputs": { "clk[0]": true }, "ticks": 200, "expect": { "q[0]": false } },
+        { "inputs": { "clk[0]": false }, "ticks": 200, "expect": { "q[0]": false } }
+      ]
+    }
+  ]
+}

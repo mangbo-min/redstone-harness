@@ -63,12 +63,15 @@ function readValue(block, type) {
   if (!block) return null
   const p = block.getProperties ? block.getProperties() : {}
   switch (type) {
+    // A block whose chunk has not reached the client yet is reported as air
+    // with no properties. Return null (not false) so readOutput keeps waiting
+    // instead of silently reading a stale "off".
     case 'lit':
-      return boolOf(p.lit)
+      return p.lit === undefined ? null : boolOf(p.lit)
     case 'powered':
-      return boolOf(p.powered)
+      return p.powered === undefined ? null : boolOf(p.powered)
     case 'power':
-      return Number(p.power)
+      return p.power === undefined ? null : Number(p.power)
     case 'block':
       return block.name.replace(/^minecraft:/, '')
     default:
@@ -77,7 +80,9 @@ function readValue(block, type) {
 }
 
 async function readOutput(base, name, def) {
-  for (let i = 0; i < 10; i++) {
+  // Allow up to 3 s: after a padded clear + teleport the client may need to
+  // re-receive the plot chunks before block properties become visible.
+  for (let i = 0; i < 30; i++) {
     const v = readValue(blockAt(base, def.pos), def.type)
     if (v !== null) return v
     await sleep(100)
@@ -92,16 +97,23 @@ async function setInput(base, name, def, desired) {
   const current = boolOf(block.getProperties().powered)
   if (current === desired) return
   await bot.activateBlock(block)
-  await sleep(150)
-  const after = boolOf(blockAt(base, def.pos).getProperties().powered)
-  if (after !== desired) {
-    throw new Error(`failed to set ${name}: wanted ${desired}, got ${after}`)
+  // The client cache can lag behind the server right after a paste. Poll for
+  // the new state instead of reading once 150 ms later and giving up.
+  let after = current
+  for (let i = 0; i < 15; i++) {
+    await sleep(100)
+    after = boolOf(blockAt(base, def.pos).getProperties().powered)
+    if (after === desired) return
   }
+  throw new Error(`failed to set ${name}: wanted ${desired}, got ${after}`)
 }
 
 async function paste(base, settleTicks) {
   bot.chat('//paste -u')
   await sleep(1200)
+  try {
+    await bot.waitForChunksToLoad()
+  } catch {}
   if (settleTicks > 0) {
     bot.chat(`/radvance ${settleTicks}`)
     await sleep(500)
@@ -143,9 +155,44 @@ async function paste(base, settleTicks) {
 
   const results = []
   for (const [index, testCase] of (spec.cases || []).entries()) {
-    // Reset by re-pasting: the schematic includes air, so it clears the box.
+    // Reset by re-pasting: the schematic includes air, so it clears its own
+    // volume. run_all gives every spec a fresh origin; avoid reusing one
+    // origin for boards of different sizes, or stale neighbours can couple.
     if (index > 0 && spec.resetEachCase !== false) {
       await paste(base, spec.settleTicks ?? 20)
+    }
+    // Sequential spec: a case is a list of input/advance/expect steps.
+    if (Array.isArray(testCase.steps)) {
+      const stepResults = []
+      const actual = {}
+      for (const [si, step] of testCase.steps.entries()) {
+        for (const [name, want] of Object.entries(step.inputs || {})) {
+          const def = spec.inputs[name]
+          if (!def) throw new Error(`case ${index} step ${si}: unknown input ${name}`)
+          await setInput(base, name, def, Boolean(want))
+        }
+        const ticks = step.ticks ?? spec.advanceTicks ?? 10
+        bot.chat(`/radvance ${ticks}`)
+        await sleep(500)
+        let pass = true
+        for (const [name, expected] of Object.entries(step.expect || {})) {
+          const def = spec.outputs[name]
+          if (!def) throw new Error(`case ${index} step ${si}: unknown output ${name}`)
+          const value = await readOutput(base, name, def)
+          actual[name] = value
+          if (value !== expected) pass = false
+        }
+        stepResults.push({ step: si, inputs: step.inputs || {}, actual: { ...actual }, pass })
+        say(
+          `[step] #${index}.${si} ${JSON.stringify(step.inputs || {})} -> ` +
+            `${JSON.stringify(actual)}${pass ? '' : ' FAIL'}`
+        )
+        if (!pass) break
+      }
+      const pass = stepResults.length === testCase.steps.length && stepResults.every((s) => s.pass)
+      results.push({ case: index, actual, pass })
+      say(`[case] #${index} ${pass ? 'PASS' : 'FAIL'}`)
+      continue
     }
     for (const [name, def] of Object.entries(spec.inputs || {})) {
       const want = testCase.inputs[name]

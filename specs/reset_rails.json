@@ -1,0 +1,146 @@
+{
+  "advanceTicks": 3000,
+  "cases": [
+    {
+      "expect": {
+        "r_in[0]": false,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": false,
+        "d[0]": false,
+        "rst_n[0]": false
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": false,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": false,
+        "d[0]": true,
+        "rst_n[0]": false
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": false,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": true,
+        "d[0]": false,
+        "rst_n[0]": false
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": false,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": true,
+        "d[0]": true,
+        "rst_n[0]": false
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": false,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": false,
+        "d[0]": false,
+        "rst_n[0]": true
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": true,
+        "s_in[0]": false
+      },
+      "inputs": {
+        "clk[0]": false,
+        "d[0]": true,
+        "rst_n[0]": true
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": true,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": true,
+        "d[0]": false,
+        "rst_n[0]": true
+      }
+    },
+    {
+      "expect": {
+        "r_in[0]": true,
+        "s_in[0]": true
+      },
+      "inputs": {
+        "clk[0]": true,
+        "d[0]": true,
+        "rst_n[0]": true
+      }
+    }
+  ],
+  "inputs": {
+    "clk[0]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    },
+    "d[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "rst_n[0]": {
+      "pos": [
+        1,
+        1,
+        8
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "reset_rails",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "r_in[0]": {
+      "pos": [
+        222,
+        1,
+        5
+      ],
+      "type": "lit"
+    },
+    "s_in[0]": {
+      "pos": [
+        222,
+        1,
+        2
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "schematic": "reset_rails.schem",
+  "settleTicks": 20
+}

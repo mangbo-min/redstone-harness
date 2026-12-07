@@ -262,12 +262,44 @@ async function step(ticks) {
     await clearVolume()
     const placed = await placeAll()
     await step(spec.settleTicks ?? 20)
+    // Sequential spec: a case is a list of input/advance/expect steps.
+    if (Array.isArray(testCase.steps)) {
+      const stepResults = []
+      const actual = {}
+      for (const [si, seqStep] of testCase.steps.entries()) {
+        for (const [name, want] of Object.entries(seqStep.inputs || {})) {
+          const def = spec.inputs[name]
+          if (!def) throw new Error(`case ${index} step ${si}: unknown input ${name}`)
+          await setLever(def.pos, Boolean(want))
+        }
+        await step(seqStep.ticks ?? spec.advanceTicks ?? 10)
+        let pass = true
+        for (const [name, expected] of Object.entries(seqStep.expect || {})) {
+          const def = spec.outputs[name]
+          if (!def) throw new Error(`case ${index} step ${si}: unknown output ${name}`)
+          const value = await readOutput(def)
+          actual[name] = value
+          if (value !== expected) pass = false
+        }
+        stepResults.push({ step: si, inputs: seqStep.inputs || {}, actual: { ...actual }, pass })
+        say(
+          `[step] #${index}.${si} ${JSON.stringify(seqStep.inputs || {})} -> ` +
+            `${JSON.stringify(actual)}${pass ? '' : ' FAIL'}`
+        )
+        if (!pass) break
+      }
+      const pass = stepResults.length === testCase.steps.length && stepResults.every((s) => s.pass)
+      results.push({ case: index, actual, pass, placed })
+      say(`[case] #${index} ${pass ? 'PASS' : 'FAIL'}`)
+      continue
+    }
     for (const [name, def] of Object.entries(spec.inputs || {})) {
       const want = testCase.inputs[name]
       if (want === undefined) throw new Error(`case ${index} missing input ${name}`)
       await setLever(def.pos, Boolean(want))
     }
     await step(spec.advanceTicks ?? 10)
+
     const actual = {}
     const mismatches = []
     for (const [name, def] of Object.entries(spec.outputs || {})) {

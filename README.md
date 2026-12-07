@@ -21,7 +21,9 @@ M3-b proved the answer for one hand-placed circuit: a 1-bit full adder made of
 nine real NAND cells passes 8/8 input combinations on the official 1.20.4
 server. M3-c proves it for circuits nobody laid out by hand: `xor1`, `parity3`
 and `full_adder` are lowered to NAND, placed and routed automatically by the
-compiler, and all three pass on vanilla.
+compiler, and all three pass on vanilla. M4 extends the same proof to
+**sequential** logic: a real D flip-flop (`register1`) and a toggle counter
+(`counter1`) are driven edge-by-edge through new `steps` sequences.
 
 ## Status
 
@@ -47,6 +49,15 @@ Proven working:
 | `auto_xor1` | DSL → NAND → auto layout/routing (4 gates) | PASS 4/4 (MCHPRS + vanilla) |
 | `auto_parity3` | DSL → NAND → auto layout/routing (8 gates) | PASS 8/8 (MCHPRS + vanilla) |
 | `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (MCHPRS + vanilla) |
+| `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
+| `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
+| `dff_simple` | 9-gate DFF, capture on rising edge, hold while clock low | PASS 2/2 (MCHPRS + vanilla) |
+| `reset_rails` | 13-gate reset-rail diagnostic (`s/r` forcing) | PASS 8/8 (MCHPRS) |
+
+`register1`, `counter1` and `dff_simple` are the M4 acceptance circuits. They are **not** truth
+tables: each case is a list of `steps` (set inputs, advance N ticks, check the
+output) so the harness can see a rising edge, a hold, and an asynchronous reset
+as separate events.
 
 The two negative controls are the important part: a harness that only ever says
 PASS is useless. If a deliberately broken circuit passes, the harness is wrong.
@@ -131,6 +142,15 @@ node vanilla\run_vanilla_spec.js specs\auto_xor1.json      --base 5000,-60,5000
 node vanilla\run_vanilla_spec.js specs\auto_parity3.json   --base 6000,-60,6000
 node vanilla\run_vanilla_spec.js specs\auto_full_adder.json --base 4000,-60,4000
 
+# M4: sequential circuits (steps drive edges/holds/reset)
+node run_spec.js specs\register1.json
+node run_spec.js specs\counter1.json
+node run_spec.js specs\dff_simple.json
+node run_spec.js specs\reset_rails.json
+node vanilla\run_vanilla_spec.js specs\register1.json  --base 3000,-60,3000
+node vanilla\run_vanilla_spec.js specs\counter1.json   --base 4000,-60,4000
+node vanilla\run_vanilla_spec.js specs\dff_simple.json --base 5000,-60,5000
+
 # official 1.20.4: quasi-connectivity, update order, 0-tick, burnout, lock
 node vanilla\features.js
 
@@ -144,8 +164,9 @@ python gen_bridge.py
 ```
 
 `--base x,y,z` overrides the default origin (`1000,-60,1000`). Use a fresh base
-per board: the runner clears a four-block margin around the schematic, but a
-large older board can still leave blocks further out.
+per board: `//paste` only clears its own volume, so a large older board can
+leave blocks just outside the new schematic. `run_all.js` therefore gives every
+spec its own origin.
 
 The Rust-generated bridge and NAND are produced from the main repo:
 
@@ -197,6 +218,26 @@ One JSON file per circuit under `specs/`:
 - `resetEachCase` re-pastes the schematic before every case, so cases cannot
   leak state into each other. This is the default.
 - `expect: "fail"` marks a negative control.
+
+A case may also be a **sequence** instead of a truth-table row. Each `step`
+sets only the inputs it mentions (state persists), advances its own ticks, and
+checks its own outputs:
+
+```json
+{
+  "name": "capture on rising edge",
+  "steps": [
+    { "inputs": { "rst_n": false, "clk": false }, "ticks": 200, "expect": { "q": false } },
+    { "inputs": { "rst_n": true },                "ticks": 200, "expect": { "q": false } },
+    { "inputs": { "clk": true },                  "ticks": 200, "expect": { "q": true  } }
+  ]
+}
+```
+
+This is how a D flip-flop is tested: a truth table cannot express "hold the old
+value while the clock is low". Both MCHPRS (`run_spec.js`) and vanilla
+(`vanilla/run_vanilla_spec.js`) understand `steps`; old truth-table specs keep
+working unchanged.
 
 ## Physical routing primitives
 
@@ -250,6 +291,10 @@ These matter for M3-b, not just for the harness.
    was enough for every cell here.
 6. **MCHPRS may exit after the last player leaves.** `run_all.js` checks the
    port and starts the server if necessary instead of assuming it is up.
+7. **`//set` invalidates the clipboard.** Selecting a region and running
+   `//set air` before `//paste` makes the paste write air, even if the schematic
+   was loaded first. Clear goals are better served by a fresh origin per spec;
+   the MCHPRS runner no longer clears a box at all.
 
 ## Limits
 
