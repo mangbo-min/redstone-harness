@@ -49,6 +49,7 @@ Proven working:
 | `auto_xor1` | DSL → NAND → auto layout/routing (4 gates) | PASS 4/4 (MCHPRS + vanilla) |
 | `auto_parity3` | DSL → NAND → auto layout/routing (8 gates) | PASS 8/8 (MCHPRS + vanilla) |
 | `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (MCHPRS + vanilla) |
+| `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS) |
 | `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
 | `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
 | `dff_simple` | 9-gate DFF, capture on rising edge, hold while clock low | PASS 2/2 (MCHPRS + vanilla) |
@@ -90,6 +91,14 @@ DSL to NAND, places the cells, routes every net with a deterministic maze
 router, and this harness replays the result on both MCHPRS and vanilla. They
 prove that the automatic backend produces real redstone, not just a plausible
 file.
+
+`auto_seven_seg_kit` is the physical seven-segment fixture. Its seven lamps are
+placed in an a–g digit, each segment has its own west-side feed, and inert stone
+guards prevent a route from turning that feed into a T junction. MCHPRS only
+lights the lamp from a straight feed, so the 18 cases (all off, all on, one
+segment at a time, and 0–9 patterns) catch both wiring and lamp-direction bugs.
+It uses `advanceTicks: 100`; the direct wiring does not need the 600-tick settle
+used by deep logic boards.
 
 Two vanilla facts changed the cell design late in M3-b:
 
@@ -182,6 +191,7 @@ cargo run -p redforge-core --example physical_full_adder -- ..\redstone-harness\
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\xor1.rf ..\redstone-harness\schems\auto_xor1.schem ..\redstone-harness\specs\auto_xor1.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\parity3.rf ..\redstone-harness\schems\auto_parity3.schem ..\redstone-harness\specs\auto_parity3.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\full_adder.rf ..\redstone-harness\schems\auto_full_adder.schem ..\redstone-harness\specs\auto_full_adder.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\seven_seg_kit.rf ..\redstone-harness\schems\auto_seven_seg_kit.schem ..\redstone-harness\specs\auto_seven_seg_kit.json
 ```
 
 `run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness
