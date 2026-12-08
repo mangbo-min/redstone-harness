@@ -49,7 +49,7 @@ Proven working:
 | `auto_xor1` | DSL → NAND → auto layout/routing (4 gates) | PASS 4/4 (MCHPRS + vanilla) |
 | `auto_parity3` | DSL → NAND → auto layout/routing (8 gates) | PASS 8/8 (MCHPRS + vanilla) |
 | `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (MCHPRS + vanilla) |
-| `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS) |
+| `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
 | `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
 | `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
 | `dff_simple` | 9-gate DFF, capture on rising edge, hold while clock low | PASS 2/2 (MCHPRS + vanilla) |
@@ -98,7 +98,8 @@ guards prevent a route from turning that feed into a T junction. MCHPRS only
 lights the lamp from a straight feed, so the 18 cases (all off, all on, one
 segment at a time, and 0–9 patterns) catch both wiring and lamp-direction bugs.
 It uses `advanceTicks: 100`; the direct wiring does not need the 600-tick settle
-used by deep logic boards.
+used by deep logic boards. The same spec passes on the official 1.20.4 server
+(`node vanilla/run_vanilla_spec.js specs/auto_seven_seg_kit.json --base 5000,-60,5000`).
 
 Two vanilla facts changed the cell design late in M3-b:
 
