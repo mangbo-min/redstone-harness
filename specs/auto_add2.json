@@ -1,0 +1,258 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": false,
+        "b[0]": false,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": false,
+        "b[0]": false,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": true,
+        "b[0]": false,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": true,
+        "b[0]": false,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": false,
+        "b[0]": true,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": false,
+        "b[0]": true,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": true,
+        "b[0]": true,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": true,
+        "b[0]": true,
+        "b[1]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": false,
+        "b[0]": false,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": false,
+        "b[0]": false,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": true,
+        "b[0]": false,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": true,
+        "b[0]": false,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": false,
+        "b[0]": true,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": false,
+        "b[0]": true,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "a[1]": true,
+        "b[0]": true,
+        "b[1]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "a[1]": true,
+        "b[0]": true,
+        "b[1]": true
+      }
+    }
+  ],
+  "inputs": {
+    "a[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "a[1]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    },
+    "b[0]": {
+      "pos": [
+        1,
+        1,
+        8
+      ],
+      "type": "lever"
+    },
+    "b[1]": {
+      "pos": [
+        1,
+        1,
+        11
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "add2",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "y[0]": {
+      "pos": [
+        222,
+        1,
+        2
+      ],
+      "type": "lit"
+    },
+    "y[1]": {
+      "pos": [
+        222,
+        1,
+        5
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "schematic": "auto_add2.schem",
+  "settleTicks": 20
+}
