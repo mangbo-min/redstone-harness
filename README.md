@@ -53,6 +53,8 @@ Proven working:
 | `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (vanilla) |
 | `auto_not1` | DSL → NAND → auto layout/routing (2 gates) | PASS 2/2 (vanilla) |
 | `auto_and_not` | DSL → NAND → auto layout/routing (3 gates) | PASS 4/4 (vanilla) |
+| `auto_add3` | 26 NAND ripple adder, 431×4×18, 6 300 blocks | PASS 64/64 (vanilla) |
+| `auto_add4` | 39 NAND ripple adder, 791×4×46, 15 961 blocks | PASS 256/256 (vanilla) |
 | `auto_deco45` | 46 NAND 4→4 binary→BCD helper | PASS 16/16 (vanilla) |
 | `auto_seven_seg` | 151 NAND 0–9 decoder, 687×4×146, 39 239 blocks | PASS 16/16 (vanilla) |
 | `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
@@ -167,6 +169,13 @@ Two more vanilla facts came out of the 151-gate seven-segment decoder
 git-ignored. `schems/` and `specs/` are the checked-in fixtures: a fresh clone
 plus the binary and `npm install` is enough to reproduce every result below.
 
+A schematic is a **build artifact**, not source: whenever the physical builder
+changes, regenerate every `auto_*` board with the commands at the end of this
+file. A stale `auto_add3.schem` left over from an older builder once shipped a
+board whose `y[2]` was inverted (`y[2] = !a[2]`); the fresh build passes 64/64
+and differs in width (431 vs 247 columns), so a size check catches the mistake
+before an acceptance run does.
+
 ## Run
 
 ```powershell
@@ -194,9 +203,11 @@ node vanilla\run_vanilla_spec.js specs\register1.json  --base 3000,-60,3000
 node vanilla\run_vanilla_spec.js specs\counter1.json   --base 4000,-60,4000
 node vanilla\run_vanilla_spec.js specs\dff_simple.json --base 5000,-60,5000
 
-# M5-b: logic boards with everything wired by the compiler (46 gates and up)
+# M5-b: logic boards with everything wired by the compiler (26 gates and up)
 node vanilla\run_vanilla_spec.js specs\auto_not1.json     --base 2000,80,2000
 node vanilla\run_vanilla_spec.js specs\auto_and_not.json  --base 2100,80,2000
+node vanilla\run_vanilla_spec.js specs\auto_add3.json     --base 3000,80,3000
+node vanilla\run_vanilla_spec.js specs\auto_add4.json     --base 4000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_deco45.json   --base 6000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_seven_seg.json --base 5000,80,3000
 
@@ -237,6 +248,7 @@ cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\f
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\seven_seg_kit.rf ..\redstone-harness\schems\auto_seven_seg_kit.schem ..\redstone-harness\specs\auto_seven_seg_kit.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\deco45.rf ..\redstone-harness\schems\auto_deco45.schem ..\redstone-harness\specs\auto_deco45.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\seven_seg.rf ..\redstone-harness\schems\auto_seven_seg.schem ..\redstone-harness\specs\auto_seven_seg.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder3.rf ..\redstone-harness\schems\auto_add3.schem ..\redstone-harness\specs\auto_add3.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder4.rf ..\redstone-harness\schems\auto_add4.schem ..\redstone-harness\specs\auto_add4.json
 ```
 
