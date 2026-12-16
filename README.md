@@ -23,7 +23,9 @@ server. M3-c proves it for circuits nobody laid out by hand: `xor1`, `parity3`
 and `full_adder` are lowered to NAND, placed and routed automatically by the
 compiler, and all three pass on vanilla. M4 extends the same proof to
 **sequential** logic: a real D flip-flop (`register1`) and a toggle counter
-(`counter1`) are driven edge-by-edge through new `steps` sequences.
+(`counter1`) are driven edge-by-edge through new `steps` sequences. M5-b pushes
+the same pipeline to 46- and 151-gate boards (`auto_deco45`, `auto_seven_seg`),
+where a wrong board is too big to debug by eye.
 
 ## Status
 
@@ -46,9 +48,13 @@ Proven working:
 | `fanout` | one lever driving two lamps through a routed tree | PASS 2/2 |
 | `nand_cell` | `CellTemplate::nand()` (6×5) on its own | PASS 4/4 (MCHPRS + vanilla) |
 | `full_adder` | nine real NAND cells wired by the router, hand-placed | PASS 8/8 (MCHPRS + vanilla) |
-| `auto_xor1` | DSL → NAND → auto layout/routing (4 gates) | PASS 4/4 (MCHPRS + vanilla) |
-| `auto_parity3` | DSL → NAND → auto layout/routing (8 gates) | PASS 8/8 (MCHPRS + vanilla) |
-| `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (MCHPRS + vanilla) |
+| `auto_xor1` | DSL → NAND → auto layout/routing (4 gates) | PASS 4/4 (vanilla) |
+| `auto_parity3` | DSL → NAND → auto layout/routing (8 gates) | PASS 8/8 (vanilla) |
+| `auto_full_adder` | DSL → NAND → auto layout/routing (14 gates) | PASS 8/8 (vanilla) |
+| `auto_not1` | DSL → NAND → auto layout/routing (2 gates) | PASS 2/2 (vanilla) |
+| `auto_and_not` | DSL → NAND → auto layout/routing (3 gates) | PASS 4/4 (vanilla) |
+| `auto_deco45` | 46 NAND 4→4 binary→BCD helper | PASS 16/16 (vanilla) |
+| `auto_seven_seg` | 151 NAND 0–9 decoder, 687×4×146, 39 239 blocks | PASS 16/16 (vanilla) |
 | `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
 | `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
 | `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
@@ -62,6 +68,16 @@ as separate events.
 
 The two negative controls are the important part: a harness that only ever says
 PASS is useless. If a deliberately broken circuit passes, the harness is wrong.
+
+The `auto_*` rows are **vanilla first**. MCHPRS is still a useful smoke test for
+the hand-built primitives, but after the M5-b rebuild its verdict on the large
+auto boards stopped being reproducible: the same `auto_full_adder` spec scored
+1/8 and then 4/8 in two consecutive runs. `run_spec.js` reads block states from
+mineflayer's client cache, which lags a burst of `/radvance 600`, so a read can
+land before the simulation result reaches the client. The vanilla runner has no
+such race: it asks the server with `execute if block` over RCON and advances
+ticks with `/tick step`. Every `auto_*` result above is from that runner.
+`vanilla/sim_strict.js` is the third opinion, offline and deterministic.
 
 `bridge` and `bridge_rust` are the same circuit built twice: once by
 `gen_bridge.py` and once by `redforge`'s `physical::bridge_demo`. Running both
@@ -88,9 +104,10 @@ official 1.20.4 server.
 `auto_xor1`, `auto_parity3` and `auto_full_adder` are the M3-c acceptance
 circuits. Nothing about their geometry is hand-written: the compiler lowers the
 DSL to NAND, places the cells, routes every net with a deterministic maze
-router, and this harness replays the result on both MCHPRS and vanilla. They
-prove that the automatic backend produces real redstone, not just a plausible
-file.
+router, and this harness replays the result. They prove that the automatic
+backend produces real redstone, not just a plausible file. `auto_deco45` (46
+gates) and `auto_seven_seg` (151 gates) extend the same proof to boards where a
+human would not even try to trace a wire by hand.
 
 `auto_seven_seg_kit` is the physical seven-segment fixture. Its seven lamps are
 placed in an a–g digit, each segment has its own west-side feed, and inert stone
@@ -117,6 +134,22 @@ A redstone lamp is still lit by dust on its own axis: a north-south dust line
 does not light a lamp attached to its east side. Test fixtures and cell output
 ports must extend the net along the direction it points. `fanout` proves this.
 Output lamps in the full adder sit directly east of the cell output port.
+
+Two more vanilla facts came out of the 151-gate seven-segment decoder
+(`auto_seven_seg`), and both are checked at build time now:
+
+- **A repeater locks the repeater beside it.** If one repeater's output face
+  points into another repeater's side, the second one freezes and stops
+  following its input. The decoder contained such a pair: the board passed the
+  connectivity audit and every level-only model, but six of sixteen cases went
+  dark on 1.20.4. `physical::PhysicalGrid::verify` reports
+  `PhysicalError::LockedRepeater`, the router refuses to drop a repeater into a
+  locking position, and the builder reroutes instead of shipping the board.
+- **A routed feed that changes level cannot light a lamp beside it.** A dust
+  block with `north=up` (a wire arriving from below) reports `east=none`, so a
+  lamp on its east side stays dark even at power 15. Every output fixture now
+  puts a `facing=west` repeater directly before the lamp and routes to the dust
+  west of that repeater.
 
 ## Requirements
 
@@ -161,6 +194,15 @@ node vanilla\run_vanilla_spec.js specs\register1.json  --base 3000,-60,3000
 node vanilla\run_vanilla_spec.js specs\counter1.json   --base 4000,-60,4000
 node vanilla\run_vanilla_spec.js specs\dff_simple.json --base 5000,-60,5000
 
+# M5-b: logic boards with everything wired by the compiler (46 gates and up)
+node vanilla\run_vanilla_spec.js specs\auto_not1.json     --base 2000,80,2000
+node vanilla\run_vanilla_spec.js specs\auto_and_not.json  --base 2100,80,2000
+node vanilla\run_vanilla_spec.js specs\auto_deco45.json   --base 6000,80,3000
+node vanilla\run_vanilla_spec.js specs\auto_seven_seg.json --base 5000,80,3000
+
+# offline physical evaluator: dust power, repeater locking, strong powering
+node vanilla\sim_strict.js specs\auto_seven_seg.json
+
 # official 1.20.4: quasi-connectivity, update order, 0-tick, burnout, lock
 node vanilla\features.js
 
@@ -193,6 +235,9 @@ cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\x
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\parity3.rf ..\redstone-harness\schems\auto_parity3.schem ..\redstone-harness\specs\auto_parity3.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\full_adder.rf ..\redstone-harness\schems\auto_full_adder.schem ..\redstone-harness\specs\auto_full_adder.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\seven_seg_kit.rf ..\redstone-harness\schems\auto_seven_seg_kit.schem ..\redstone-harness\specs\auto_seven_seg_kit.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\deco45.rf ..\redstone-harness\schems\auto_deco45.schem ..\redstone-harness\specs\auto_deco45.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\seven_seg.rf ..\redstone-harness\schems\auto_seven_seg.schem ..\redstone-harness\specs\auto_seven_seg.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder4.rf ..\redstone-harness\schems\auto_add4.schem ..\redstone-harness\specs\auto_add4.json
 ```
 
 `run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness
@@ -228,6 +273,10 @@ One JSON file per circuit under `specs/`:
   `power`, and `block`.
 - `resetEachCase` re-pastes the schematic before every case, so cases cannot
   leak state into each other. This is the default.
+- `reuseBoard: true` places the board once and only flips the inputs between
+  cases. Combinational boards have no internal state, so this is safe and turns
+  a 16-case, 39 000-block board from ~600 000 `setblock` commands into one
+  placement. Leave it off for sequential specs.
 - `expect: "fail"` marks a negative control.
 
 A case may also be a **sequence** instead of a truth-table row. Each `step`
@@ -322,6 +371,14 @@ These matter for M3-b, not just for the harness.
   change its behaviour. This was a real false negative in M3-c: a stale 77-long
   board one block outside `z` pulled a channel high, and the same schematic went
   from 6/8 to 8/8 once the margin was cleared.
+- `vanilla/sim_strict.js` is an **offline** evaluator, not an oracle. It reads
+  the `.schem`, propagates dust power, and models repeater locking and strong
+  powering, which is enough to reproduce the 151-gate decoder's original
+  10/16. It does not model quasi-connectivity, update order or piston/observer
+  timing, so a board that passes it still has to pass on 1.20.4.
+- `run_spec.js` (MCHPRS) is a fast smoke test, not a verdict: MCHPRS accepts
+  weak power as strong power and does not model every vanilla update rule. The
+  M5-b boards below are accepted on the official server first, MCHPRS second.
 - The harness drives levers and reads block states; it does not yet measure
   exact per-tick delays or pulses with a scope.
 

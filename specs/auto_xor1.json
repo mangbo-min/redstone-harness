@@ -73,6 +73,7 @@
     }
   },
   "resetEachCase": true,
+  "reuseBoard": true,
   "schematic": "auto_xor1.schem",
   "settleTicks": 20
 }

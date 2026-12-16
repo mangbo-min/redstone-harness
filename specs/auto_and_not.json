@@ -1,0 +1,79 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "expect": {
+        "y[0]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true
+      },
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false
+      },
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false
+      },
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true
+      }
+    }
+  ],
+  "inputs": {
+    "a[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "b[0]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "and_not",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "y[0]": {
+      "pos": [
+        62,
+        1,
+        2
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "reuseBoard": true,
+  "schematic": "auto_and_not.schem",
+  "settleTicks": 20
+}

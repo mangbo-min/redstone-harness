@@ -1,0 +1,307 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": true
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": true,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": true,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": true,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false,
+        "y[1]": false,
+        "y[2]": false,
+        "y[3]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": true
+      }
+    }
+  ],
+  "inputs": {
+    "value[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "value[1]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    },
+    "value[2]": {
+      "pos": [
+        1,
+        1,
+        8
+      ],
+      "type": "lever"
+    },
+    "value[3]": {
+      "pos": [
+        1,
+        1,
+        11
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "deco",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "y[0]": {
+      "pos": [
+        750,
+        1,
+        2
+      ],
+      "type": "lit"
+    },
+    "y[1]": {
+      "pos": [
+        750,
+        1,
+        5
+      ],
+      "type": "lit"
+    },
+    "y[2]": {
+      "pos": [
+        750,
+        1,
+        8
+      ],
+      "type": "lit"
+    },
+    "y[3]": {
+      "pos": [
+        750,
+        1,
+        11
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "reuseBoard": true,
+  "schematic": "auto_deco45.schem",
+  "settleTicks": 20
+}

@@ -1,0 +1,51 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "expect": {
+        "y[0]": true
+      },
+      "inputs": {
+        "a[0]": false
+      }
+    },
+    {
+      "expect": {
+        "y[0]": false
+      },
+      "inputs": {
+        "a[0]": true
+      }
+    }
+  ],
+  "inputs": {
+    "a[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "not1",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "y[0]": {
+      "pos": [
+        30,
+        1,
+        2
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "reuseBoard": true,
+  "schematic": "auto_not1.schem",
+  "settleTicks": 20
+}

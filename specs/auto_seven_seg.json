@@ -1,0 +1,379 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": true,
+        "seg[4]": true,
+        "seg[5]": true,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": true,
+        "seg[2]": false,
+        "seg[3]": true,
+        "seg[4]": true,
+        "seg[5]": false,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": true,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": true,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": false,
+        "seg[2]": true,
+        "seg[3]": true,
+        "seg[4]": false,
+        "seg[5]": true,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": false,
+        "seg[2]": true,
+        "seg[3]": true,
+        "seg[4]": true,
+        "seg[5]": true,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": false
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": true,
+        "seg[4]": true,
+        "seg[5]": true,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": true,
+        "seg[1]": true,
+        "seg[2]": true,
+        "seg[3]": true,
+        "seg[4]": false,
+        "seg[5]": true,
+        "seg[6]": true
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": false,
+        "seg[2]": false,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": false,
+        "seg[2]": false,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": false,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": false,
+        "seg[2]": false,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": false,
+        "seg[2]": false,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": false,
+        "value[2]": true,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": false,
+        "seg[2]": false,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": false,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": true
+      }
+    },
+    {
+      "expect": {
+        "seg[0]": false,
+        "seg[1]": false,
+        "seg[2]": false,
+        "seg[3]": false,
+        "seg[4]": false,
+        "seg[5]": false,
+        "seg[6]": false
+      },
+      "inputs": {
+        "value[0]": true,
+        "value[1]": true,
+        "value[2]": true,
+        "value[3]": true
+      }
+    }
+  ],
+  "inputs": {
+    "value[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "value[1]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    },
+    "value[2]": {
+      "pos": [
+        1,
+        1,
+        8
+      ],
+      "type": "lever"
+    },
+    "value[3]": {
+      "pos": [
+        1,
+        1,
+        11
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "seven_seg",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "seg[0]": {
+      "pos": [
+        686,
+        1,
+        2
+      ],
+      "type": "lit"
+    },
+    "seg[1]": {
+      "pos": [
+        686,
+        1,
+        5
+      ],
+      "type": "lit"
+    },
+    "seg[2]": {
+      "pos": [
+        686,
+        1,
+        8
+      ],
+      "type": "lit"
+    },
+    "seg[3]": {
+      "pos": [
+        686,
+        1,
+        11
+      ],
+      "type": "lit"
+    },
+    "seg[4]": {
+      "pos": [
+        686,
+        1,
+        14
+      ],
+      "type": "lit"
+    },
+    "seg[5]": {
+      "pos": [
+        686,
+        1,
+        17
+      ],
+      "type": "lit"
+    },
+    "seg[6]": {
+      "pos": [
+        686,
+        1,
+        20
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "reuseBoard": true,
+  "schematic": "auto_seven_seg.schem",
+  "settleTicks": 20
+}

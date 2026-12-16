@@ -4678,9 +4678,9 @@
   },
   "name": "adder4",
   "origin": [
-    2124,
+    1612,
     80,
-    4400
+    1612
   ],
   "outputs": {
     "y[0]": {
@@ -4717,6 +4717,7 @@
     }
   },
   "resetEachCase": true,
+  "reuseBoard": true,
   "schematic": "auto_add4.schem",
   "settleTicks": 20
 }

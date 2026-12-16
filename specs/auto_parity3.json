@@ -125,6 +125,7 @@
     }
   },
   "resetEachCase": true,
+  "reuseBoard": true,
   "schematic": "auto_parity3.schem",
   "settleTicks": 20
 }

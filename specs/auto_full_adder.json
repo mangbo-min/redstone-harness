@@ -141,6 +141,7 @@
     }
   },
   "resetEachCase": true,
+  "reuseBoard": true,
   "schematic": "auto_full_adder.schem",
   "settleTicks": 20
 }

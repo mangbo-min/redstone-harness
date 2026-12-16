@@ -247,7 +247,22 @@ async function step(ticks) {
   const x2 = BASE.x + SCHEM.width - 1 + M
   const z1 = BASE.z - M
   const z2 = BASE.z + SCHEM.length - 1 + M
-  await cmd(`forceload add ${x1} ${z1} ${x2} ${z2}`)
+  // `/forceload` 一条命令最多 256 个区块；大板（七段译码器 687 宽）要拆成几块。
+  const chunkX = (x) => Math.floor(x / 16)
+  const chunkZ = (z) => Math.floor(z / 16)
+  const cx1 = chunkX(x1)
+  const cx2 = chunkX(x2)
+  const cz1 = chunkZ(z1)
+  const cz2 = chunkZ(z2)
+  const stripChunks = Math.max(1, Math.floor(256 / (cz2 - cz1 + 1)))
+  const forced = []
+  for (let cx = cx1; cx <= cx2; cx += stripChunks) {
+    const ce = Math.min(cx + stripChunks - 1, cx2)
+    forced.push([cx * 16, cz1 * 16, (ce + 1) * 16 - 1, (cz2 + 1) * 16 - 1])
+  }
+  for (const [fx1, fz1, fx2, fz2] of forced) {
+    await cmd(`forceload add ${fx1} ${fz1} ${fx2} ${fz2}`)
+  }
 
   const mid = world([Math.floor(SCHEM.width / 2), SCHEM.height + 6, Math.floor(SCHEM.length / 2)])
   await cmd(`tp ${bot.username} ${mid.x} ${mid.y} ${mid.z}`)
@@ -258,9 +273,15 @@ async function step(ticks) {
   say('[tick] frozen')
 
   const results = []
+  // 组合板没有内部状态：放一次板子，后面每个用例只改拉杆即可，省掉上万次
+  // setblock。时序板不要开这个开关（`reuseBoard` 默认 false）。
+  const reuseBoard = spec.reuseBoard === true
+  let placed = 0
   for (const [index, testCase] of (spec.cases || []).entries()) {
-    await clearVolume()
-    const placed = await placeAll()
+    if (!reuseBoard || index === 0) {
+      await clearVolume()
+      placed = await placeAll()
+    }
     await step(spec.settleTicks ?? 20)
     // Sequential spec: a case is a list of input/advance/expect steps.
     if (Array.isArray(testCase.steps)) {
@@ -317,7 +338,9 @@ async function step(ticks) {
   }
 
   await cmd('tick unfreeze')
-  await cmd(`forceload remove ${x1} ${z1} ${x2} ${z2}`)
+  for (const [fx1, fz1, fx2, fz2] of forced) {
+    await cmd(`forceload remove ${fx1} ${fz1} ${fx2} ${fz2}`)
+  }
 
   const passed = results.filter((r) => r.pass).length
   const ok = results.length > 0 && passed === results.length

@@ -23,6 +23,8 @@ jobs:
           node --check vanilla/schem.js
           node --check vanilla/run_vanilla_spec.js
           node --check vanilla/features.js
+          node --check vanilla/sim_spec.js
+          node --check vanilla/sim_strict.js
 
       - name: Validate spec JSON
         run: |
