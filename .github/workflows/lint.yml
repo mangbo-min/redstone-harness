@@ -25,6 +25,7 @@ jobs:
           node --check vanilla/features.js
           node --check vanilla/sim_spec.js
           node --check vanilla/sim_strict.js
+          node --check vanilla/gen_add8_cases.js
 
       - name: Validate spec JSON
         run: |

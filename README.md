@@ -24,8 +24,8 @@ and `full_adder` are lowered to NAND, placed and routed automatically by the
 compiler, and all three pass on vanilla. M4 extends the same proof to
 **sequential** logic: a real D flip-flop (`register1`) and a toggle counter
 (`counter1`) are driven edge-by-edge through new `steps` sequences. M5-b pushes
-the same pipeline to 46- and 151-gate boards (`auto_deco45`, `auto_seven_seg`),
-where a wrong board is too big to debug by eye.
+the same pipeline to 46-, 140- and 151-gate boards (`auto_deco45`, `auto_add8`,
+`auto_seven_seg`), where a wrong board is too big to debug by eye.
 
 ## Status
 
@@ -55,6 +55,7 @@ Proven working:
 | `auto_and_not` | DSL → NAND → auto layout/routing (3 gates) | PASS 4/4 (vanilla) |
 | `auto_add3` | 26 NAND ripple adder, 431×4×18, 6 300 blocks | PASS 64/64 (vanilla) |
 | `auto_add4` | 39 NAND ripple adder, 791×4×46, 15 961 blocks | PASS 256/256 (vanilla) |
+| `auto_add8` | 140 NAND 8-bit ripple adder, 177×4×211, 35 983 blocks | PASS 64/64 curated (vanilla) + 1024/1024 offline |
 | `auto_deco45` | 46 NAND 4→4 binary→BCD helper | PASS 16/16 (vanilla) |
 | `auto_seven_seg` | 151 NAND 0–9 decoder, 687×4×146, 39 239 blocks | PASS 16/16 (vanilla) |
 | `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
@@ -110,6 +111,15 @@ router, and this harness replays the result. They prove that the automatic
 backend produces real redstone, not just a plausible file. `auto_deco45` (46
 gates) and `auto_seven_seg` (151 gates) extend the same proof to boards where a
 human would not even try to trace a wire by hand.
+
+`auto_add8` (140 gates, 17 inputs) extends the same proof to an 8-bit ripple-carry
+adder. Normal channel routing and rip-up are not enough at this size, so the
+compiler falls back to negotiated routing only after normal layouts fail. Its
+acyclic tree growth keeps every physical net a loop-free tree, and repeaters are
+placed from full source-to-goal paths so a shared trunk cannot be cut or lose
+signal. The 177×4×211 board (35 983 blocks) passes the shipped 64-case spec on
+official 1.20.4 and a 1024-case deterministic offline sweep with
+`vanilla/sim_strict.js`. Details are in the redforge M5-b report §7.2.
 
 `auto_seven_seg_kit` is the physical seven-segment fixture. Its seven lamps are
 placed in an a–g digit, each segment has its own west-side feed, and inert stone
@@ -174,7 +184,11 @@ changes, regenerate every `auto_*` board with the commands at the end of this
 file. A stale `auto_add3.schem` left over from an older builder once shipped a
 board whose `y[2]` was inverted (`y[2] = !a[2]`); the fresh build passes 64/64
 and differs in width (431 vs 247 columns), so a size check catches the mistake
-before an acceptance run does.
+before an acceptance run does. `auto_add8.json` is generated the same way, then
+filled by `vanilla/gen_add8_cases.js`: the builder emits truth-table cases only
+for designs with at most 12 inputs, while the 17-input adder needs a curated
+subset (all-zero/all-one boundaries, walking ones, carry chains, patterns, and
+deterministic pseudo-random operands).
 
 ## Run
 
@@ -210,9 +224,11 @@ node vanilla\run_vanilla_spec.js specs\auto_add3.json     --base 3000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_add4.json     --base 4000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_deco45.json   --base 6000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_seven_seg.json --base 5000,80,3000
+node vanilla\run_vanilla_spec.js specs\auto_add8.json     --base 7000,80,3000
 
 # offline physical evaluator: dust power, repeater locking, strong powering
 node vanilla\sim_strict.js specs\auto_seven_seg.json
+node vanilla\sim_strict.js specs\auto_add8.json
 
 # official 1.20.4: quasi-connectivity, update order, 0-tick, burnout, lock
 node vanilla\features.js
@@ -250,6 +266,8 @@ cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\d
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\seven_seg.rf ..\redstone-harness\schems\auto_seven_seg.schem ..\redstone-harness\specs\auto_seven_seg.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder3.rf ..\redstone-harness\schems\auto_add3.schem ..\redstone-harness\specs\auto_add3.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder4.rf ..\redstone-harness\schems\auto_add4.schem ..\redstone-harness\specs\auto_add4.json
+cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder8.rf ..\redstone-harness\schems\auto_add8.schem ..\redstone-harness\specs\auto_add8.json
+node ..\redstone-harness\vanilla\gen_add8_cases.js ..\redstone-harness\specs\auto_add8.json
 ```
 
 `run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness

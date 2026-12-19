@@ -1,0 +1,2275 @@
+{
+  "advanceTicks": 600,
+  "cases": [
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": true,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": true,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": false,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": true,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": false,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": false,
+        "b[7]": false,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": false,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": false,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": false,
+        "sum[5]": true,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": true,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": true,
+        "a[4]": true,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": false,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": false,
+        "b[1]": true,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": false,
+        "b[5]": false,
+        "a[6]": true,
+        "b[6]": false,
+        "a[7]": true,
+        "b[7]": false,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": true,
+        "sum[7]": true,
+        "cout[0]": false
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": true,
+        "b[0]": false,
+        "a[1]": false,
+        "b[1]": false,
+        "a[2]": false,
+        "b[2]": true,
+        "a[3]": true,
+        "b[3]": false,
+        "a[4]": false,
+        "b[4]": true,
+        "a[5]": true,
+        "b[5]": true,
+        "a[6]": false,
+        "b[6]": true,
+        "a[7]": true,
+        "b[7]": true,
+        "cin[0]": true
+      },
+      "expect": {
+        "sum[0]": false,
+        "sum[1]": true,
+        "sum[2]": true,
+        "sum[3]": true,
+        "sum[4]": true,
+        "sum[5]": false,
+        "sum[6]": false,
+        "sum[7]": true,
+        "cout[0]": true
+      }
+    },
+    {
+      "inputs": {
+        "a[0]": false,
+        "b[0]": true,
+        "a[1]": true,
+        "b[1]": false,
+        "a[2]": true,
+        "b[2]": true,
+        "a[3]": false,
+        "b[3]": true,
+        "a[4]": false,
+        "b[4]": false,
+        "a[5]": false,
+        "b[5]": true,
+        "a[6]": true,
+        "b[6]": true,
+        "a[7]": false,
+        "b[7]": true,
+        "cin[0]": false
+      },
+      "expect": {
+        "sum[0]": true,
+        "sum[1]": true,
+        "sum[2]": false,
+        "sum[3]": false,
+        "sum[4]": true,
+        "sum[5]": true,
+        "sum[6]": false,
+        "sum[7]": false,
+        "cout[0]": true
+      }
+    }
+  ],
+  "inputs": {
+    "a[0]": {
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "type": "lever"
+    },
+    "a[1]": {
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "type": "lever"
+    },
+    "a[2]": {
+      "pos": [
+        1,
+        1,
+        8
+      ],
+      "type": "lever"
+    },
+    "a[3]": {
+      "pos": [
+        1,
+        1,
+        11
+      ],
+      "type": "lever"
+    },
+    "a[4]": {
+      "pos": [
+        1,
+        1,
+        14
+      ],
+      "type": "lever"
+    },
+    "a[5]": {
+      "pos": [
+        1,
+        1,
+        17
+      ],
+      "type": "lever"
+    },
+    "a[6]": {
+      "pos": [
+        1,
+        1,
+        20
+      ],
+      "type": "lever"
+    },
+    "a[7]": {
+      "pos": [
+        1,
+        1,
+        23
+      ],
+      "type": "lever"
+    },
+    "b[0]": {
+      "pos": [
+        1,
+        1,
+        26
+      ],
+      "type": "lever"
+    },
+    "b[1]": {
+      "pos": [
+        1,
+        1,
+        29
+      ],
+      "type": "lever"
+    },
+    "b[2]": {
+      "pos": [
+        1,
+        1,
+        32
+      ],
+      "type": "lever"
+    },
+    "b[3]": {
+      "pos": [
+        1,
+        1,
+        35
+      ],
+      "type": "lever"
+    },
+    "b[4]": {
+      "pos": [
+        1,
+        1,
+        38
+      ],
+      "type": "lever"
+    },
+    "b[5]": {
+      "pos": [
+        1,
+        1,
+        41
+      ],
+      "type": "lever"
+    },
+    "b[6]": {
+      "pos": [
+        1,
+        1,
+        44
+      ],
+      "type": "lever"
+    },
+    "b[7]": {
+      "pos": [
+        1,
+        1,
+        47
+      ],
+      "type": "lever"
+    },
+    "cin[0]": {
+      "pos": [
+        1,
+        1,
+        50
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "adder8",
+  "origin": [
+    1612,
+    80,
+    1612
+  ],
+  "outputs": {
+    "cout[0]": {
+      "pos": [
+        176,
+        1,
+        26
+      ],
+      "type": "lit"
+    },
+    "sum[0]": {
+      "pos": [
+        176,
+        1,
+        2
+      ],
+      "type": "lit"
+    },
+    "sum[1]": {
+      "pos": [
+        176,
+        1,
+        5
+      ],
+      "type": "lit"
+    },
+    "sum[2]": {
+      "pos": [
+        176,
+        1,
+        8
+      ],
+      "type": "lit"
+    },
+    "sum[3]": {
+      "pos": [
+        176,
+        1,
+        11
+      ],
+      "type": "lit"
+    },
+    "sum[4]": {
+      "pos": [
+        176,
+        1,
+        14
+      ],
+      "type": "lit"
+    },
+    "sum[5]": {
+      "pos": [
+        176,
+        1,
+        17
+      ],
+      "type": "lit"
+    },
+    "sum[6]": {
+      "pos": [
+        176,
+        1,
+        20
+      ],
+      "type": "lit"
+    },
+    "sum[7]": {
+      "pos": [
+        176,
+        1,
+        23
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "reuseBoard": true,
+  "schematic": "auto_add8.schem",
+  "settleTicks": 20
+}
