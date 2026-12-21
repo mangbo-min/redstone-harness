@@ -414,5 +414,6 @@ These matter for M3-b, not just for the harness.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE). Built with AI assistance.
+MITNC-1.0 (MIT + NO CLAUDE; source-available, not OSI open source). See
+[`LICENSE`](LICENSE). Built with AI assistance.
 
