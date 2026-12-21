@@ -1,0 +1,1447 @@
+{
+  "advanceTicks": 200,
+  "cases": [
+    {
+      "name": "write all rows while clk low, scan frame, then update one row",
+      "steps": [
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "rst[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "rst[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "addr[0]": false,
+            "addr[1]": false,
+            "data[0]": true,
+            "data[1]": false,
+            "data[2]": true,
+            "data[3]": false,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "addr[0]": true,
+            "addr[1]": false,
+            "data[0]": false,
+            "data[1]": true,
+            "data[2]": true,
+            "data[3]": false,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "addr[0]": false,
+            "addr[1]": true,
+            "data[0]": true,
+            "data[1]": true,
+            "data[2]": false,
+            "data[3]": false,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "addr[0]": true,
+            "addr[1]": true,
+            "data[0]": false,
+            "data[1]": false,
+            "data[2]": true,
+            "data[3]": true,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "addr[0]": true,
+            "addr[1]": false,
+            "data[0]": true,
+            "data[1]": true,
+            "data[2]": true,
+            "data[3]": true,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "we[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": true,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": true,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": true,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": true,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": true,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": true,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": true,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": true,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": true,
+            "pixel_r1_c1": true,
+            "pixel_r1_c2": true,
+            "pixel_r1_c3": true,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": true,
+            "pixel_r3_c3": true
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        }
+      ]
+    },
+    {
+      "name": "write enable gates memory and update waits for scan",
+      "steps": [
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "rst[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "rst[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "addr[0]": false,
+            "addr[1]": true,
+            "data[0]": true,
+            "data[1]": true,
+            "data[2]": true,
+            "data[3]": true,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "addr[0]": false,
+            "addr[1]": true,
+            "data[0]": true,
+            "data[1]": true,
+            "data[2]": true,
+            "data[3]": true,
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": false,
+            "pixel_r2_c1": false,
+            "pixel_r2_c2": false,
+            "pixel_r2_c3": false,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "we[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": true
+          },
+          "ticks": 200
+        },
+        {
+          "expect": {
+            "pixel_r0_c0": false,
+            "pixel_r0_c1": false,
+            "pixel_r0_c2": false,
+            "pixel_r0_c3": false,
+            "pixel_r1_c0": false,
+            "pixel_r1_c1": false,
+            "pixel_r1_c2": false,
+            "pixel_r1_c3": false,
+            "pixel_r2_c0": true,
+            "pixel_r2_c1": true,
+            "pixel_r2_c2": true,
+            "pixel_r2_c3": true,
+            "pixel_r3_c0": false,
+            "pixel_r3_c1": false,
+            "pixel_r3_c2": false,
+            "pixel_r3_c3": false
+          },
+          "inputs": {
+            "clk[0]": false
+          },
+          "ticks": 200
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "addr[0]": {
+      "pos": [
+        8,
+        1,
+        112
+      ],
+      "type": "lever"
+    },
+    "addr[1]": {
+      "pos": [
+        8,
+        1,
+        118
+      ],
+      "type": "lever"
+    },
+    "clk[0]": {
+      "pos": [
+        8,
+        1,
+        100
+      ],
+      "type": "lever"
+    },
+    "data[0]": {
+      "pos": [
+        8,
+        1,
+        124
+      ],
+      "type": "lever"
+    },
+    "data[1]": {
+      "pos": [
+        8,
+        1,
+        130
+      ],
+      "type": "lever"
+    },
+    "data[2]": {
+      "pos": [
+        8,
+        1,
+        136
+      ],
+      "type": "lever"
+    },
+    "data[3]": {
+      "pos": [
+        8,
+        1,
+        142
+      ],
+      "type": "lever"
+    },
+    "rst[0]": {
+      "pos": [
+        8,
+        1,
+        148
+      ],
+      "type": "lever"
+    },
+    "we[0]": {
+      "pos": [
+        8,
+        1,
+        106
+      ],
+      "type": "lever"
+    }
+  },
+  "name": "dot_matrix_4x4",
+  "origin": [
+    1612,
+    80,
+    2500
+  ],
+  "outputs": {
+    "pixel_r0_c0": {
+      "pos": [
+        45,
+        1,
+        16
+      ],
+      "type": "lit"
+    },
+    "pixel_r0_c1": {
+      "pos": [
+        61,
+        1,
+        16
+      ],
+      "type": "lit"
+    },
+    "pixel_r0_c2": {
+      "pos": [
+        77,
+        1,
+        16
+      ],
+      "type": "lit"
+    },
+    "pixel_r0_c3": {
+      "pos": [
+        93,
+        1,
+        16
+      ],
+      "type": "lit"
+    },
+    "pixel_r1_c0": {
+      "pos": [
+        45,
+        1,
+        32
+      ],
+      "type": "lit"
+    },
+    "pixel_r1_c1": {
+      "pos": [
+        61,
+        1,
+        32
+      ],
+      "type": "lit"
+    },
+    "pixel_r1_c2": {
+      "pos": [
+        77,
+        1,
+        32
+      ],
+      "type": "lit"
+    },
+    "pixel_r1_c3": {
+      "pos": [
+        93,
+        1,
+        32
+      ],
+      "type": "lit"
+    },
+    "pixel_r2_c0": {
+      "pos": [
+        45,
+        1,
+        48
+      ],
+      "type": "lit"
+    },
+    "pixel_r2_c1": {
+      "pos": [
+        61,
+        1,
+        48
+      ],
+      "type": "lit"
+    },
+    "pixel_r2_c2": {
+      "pos": [
+        77,
+        1,
+        48
+      ],
+      "type": "lit"
+    },
+    "pixel_r2_c3": {
+      "pos": [
+        93,
+        1,
+        48
+      ],
+      "type": "lit"
+    },
+    "pixel_r3_c0": {
+      "pos": [
+        45,
+        1,
+        64
+      ],
+      "type": "lit"
+    },
+    "pixel_r3_c1": {
+      "pos": [
+        61,
+        1,
+        64
+      ],
+      "type": "lit"
+    },
+    "pixel_r3_c2": {
+      "pos": [
+        77,
+        1,
+        64
+      ],
+      "type": "lit"
+    },
+    "pixel_r3_c3": {
+      "pos": [
+        93,
+        1,
+        64
+      ],
+      "type": "lit"
+    }
+  },
+  "resetEachCase": true,
+  "reuseBoard": false,
+  "schematic": "dot_matrix_4x4.schem",
+  "settleTicks": 20
+}

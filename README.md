@@ -130,6 +130,18 @@ It uses `advanceTicks: 100`; the direct wiring does not need the 600-tick settle
 used by deep logic boards. The same spec passes on the official 1.20.4 server
 (`node vanilla/run_vanilla_spec.js specs/auto_seven_seg_kit.json --base 5000,-60,5000`).
 
+`dot_matrix_4x4` is the P3 dot-matrix display: an independent 4×4 monochrome
+frame buffer (16 pixel tiles made of repeater latches), a 2-bit Johnson scan
+counter, and a synchronous `rst` that clears the scan phase to row 0. Inputs are
+`clk`, `rst`, `we`, `addr[1:0]` and `data[3:0]`; the 16 lamps are the frame. The
+write bus is level-transparent: change `addr/data` only while `we=0`, raise
+`we=1` to write, then lower `we=0` to latch. The scan/settle path is real routed
+redstone; on official 1.20.4 the worst case from a `clk` rising edge to a lamp is
+about 120 ticks, so both cases use `ticks: 200` per step. It passes 2/2 on MCHPRS
+and official 1.20.4 (`node vanilla/run_vanilla_spec.js
+specs/dot_matrix_4x4.json --base 8000,80,3000`). Details are in the redforge P3
+report.
+
 Two vanilla facts changed the cell design late in M3-b:
 
 - **A redstone wire only weakly powers the block beside it, and a weakly powered
@@ -226,6 +238,10 @@ node vanilla\run_vanilla_spec.js specs\auto_deco45.json   --base 6000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_seven_seg.json --base 5000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_add8.json     --base 7000,80,3000
 
+# P3 4x4 dot matrix (sequential: write bus, scan, rst; 200 ticks per step)
+node run_spec.js specs\dot_matrix_4x4.json
+node vanilla\run_vanilla_spec.js specs\dot_matrix_4x4.json --base 8000,80,3000
+
 # offline physical evaluator: dust power, repeater locking, strong powering
 node vanilla\sim_strict.js specs\auto_seven_seg.json
 node vanilla\sim_strict.js specs\auto_add8.json
@@ -268,6 +284,7 @@ cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\a
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder4.rf ..\redstone-harness\schems\auto_add4.schem ..\redstone-harness\specs\auto_add4.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder8.rf ..\redstone-harness\schems\auto_add8.schem ..\redstone-harness\specs\auto_add8.json
 node ..\redstone-harness\vanilla\gen_add8_cases.js ..\redstone-harness\specs\auto_add8.json
+cargo run -p redforge-core --example dot_matrix -- ..\redstone-harness\schems\dot_matrix_4x4.schem ..\redstone-harness\specs\dot_matrix_4x4.json
 ```
 
 `run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness
