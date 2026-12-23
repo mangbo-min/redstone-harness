@@ -29,6 +29,15 @@ if (!SPEC_PATH) {
   process.exit(2)
 }
 
+// 可选：临时提高 `/tick rate`（单位 TPS），并用 `/time query gametime` 精确
+// 等待 `/tick step` 推进完指定数量的游戏 tick。逻辑与 20 TPS 完全相同，只是
+// 缩短墙钟时间；不设置该环境变量时保持原来的 20 TPS + 固定 sleep 行为。
+// Optional: raise `/tick rate` (TPS) during the run and wait precisely for the
+// requested number of game ticks via `/time query gametime`. The tick sequence
+// is identical to 20 TPS, only wall time shrinks; leaving the env var unset
+// keeps the original 20 TPS + fixed-sleep behavior.
+const TICK_RATE = Number(process.env.RF_TICK_RATE || 0)
+
 const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'))
 const schemPath = path.isAbsolute(spec.schematic)
   ? spec.schematic
@@ -143,6 +152,12 @@ async function clearVolume() {
     const xe = Math.min(x + step - 1, x2)
     await cmd(`fill ${x} ${y1} ${z1} ${xe} ${y2} ${z2} minecraft:air replace`)
   }
+  // 大板清空时红石元件会掉落成物品实体；每例都 `//paste`/重放，这些掉落物
+  // 只会堆积并拖慢/卡死服务器（36k 实体曾触发 watchdog）。清完立即移除。
+  // Clearing a large board drops redstone components as item entities; every
+  // case re-places the schematic, so stale drops only pile up and can stall
+  // the server (36k items once tripped the watchdog). Remove them right away.
+  await cmd('kill @e[type=item]')
 }
 
 async function placeAll() {
@@ -216,7 +231,30 @@ async function readOutput(def) {
   throw new Error(`could not read output at ${JSON.stringify(w)} (${last})`)
 }
 
+async function gameTime() {
+  const reply = await cmd('time query gametime')
+  const m = reply.match(/(-?\d+)/)
+  if (!m) throw new Error(`could not parse gametime: ${reply}`)
+  return Number(m[1])
+}
+
 async function step(ticks) {
+  if (TICK_RATE > 0) {
+    // 等待游戏时间真正前进 ticks 再继续，避免高 tick rate 下固定 sleep 不足。
+    // Wait until gametime really advanced by `ticks`; fixed sleeps are not
+    // reliable when the tick rate is raised.
+    const start = await gameTime()
+    await cmd(`tick step ${ticks}`)
+    const deadline = Date.now() + (ticks / TICK_RATE) * 1000 + 60000
+    while ((await gameTime()) < start + ticks) {
+      if (Date.now() > deadline) {
+        throw new Error(`tick step ${ticks} timed out at rate ${TICK_RATE}`)
+      }
+      await sleep(20)
+    }
+    await sleep(20)
+    return
+  }
   await cmd(`tick step ${ticks}`)
   // `/tick step` only schedules the ticks; vanilla runs them at 20 TPS and the
   // command returns immediately. Wait long enough for all of them to execute.
@@ -270,7 +308,12 @@ async function step(ticks) {
   await bot.waitForChunksToLoad()
 
   await cmd('tick freeze')
-  say('[tick] frozen')
+  if (TICK_RATE > 0) {
+    await cmd(`tick rate ${TICK_RATE}`)
+    say(`[tick] frozen, accelerated to ${TICK_RATE} TPS`)
+  } else {
+    say('[tick] frozen')
+  }
 
   const results = []
   // 组合板没有内部状态：放一次板子，后面每个用例只改拉杆即可，省掉上万次
@@ -337,6 +380,7 @@ async function step(ticks) {
     )
   }
 
+  if (TICK_RATE > 0) await cmd('tick rate 20')
   await cmd('tick unfreeze')
   for (const [fx1, fz1, fx2, fz2] of forced) {
     await cmd(`forceload remove ${fx1} ${fz1} ${fx2} ${fz2}`)
@@ -353,6 +397,7 @@ async function step(ticks) {
 })().catch(async (e) => {
   say('[fatal]', e.stack || e.message)
   try {
+    if (TICK_RATE > 0) await cmd('tick rate 20')
     await cmd('tick unfreeze')
   } catch {}
   rcon.close()

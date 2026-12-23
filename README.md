@@ -142,6 +142,25 @@ and official 1.20.4 (`node vanilla/run_vanilla_spec.js
 specs/dot_matrix_4x4.json --base 8000,80,3000`). Details are in the redforge P3
 report.
 
+`dot_matrix_16x16` is the 16×16 extension: 23 inputs (`clk`, `rst`, `we`,
+`addr[3:0]`, `data[15:0]`) and 256 lamps on a 295×4×409 board (76 395 blocks,
+134 nets). It uses a 4-bit synchronous binary scan counter with two-stage
+2→4 row/write predecoders. Because a binary counter can flip several bits at
+once, display latches are blanked by `disp_en` (a 14-stage inverter chain) and
+the DFF `lock_b` path has a 4-inverter delay buffer, so no row latch opens
+until the counter and predecoders settle. `rst` clears only the scan phase;
+hot paste can leave memory and display latches in arbitrary states, so each
+case starts with 84 initialization steps (83 with empty `expect`, then one
+all-off check): reset the scan counter, write zero to all 16 memory rows via
+the write bus, and scan one full ring to refresh every display latch. The
+longest routed path needs 800 ticks per step: MCHPRS fails at 200 ticks and
+official 1.20.4 fails at 400 ticks (`step #0.52`, row 1's five rightmost
+pixels). `specs/dot_matrix_16x16.json` has 2 cases (175 + 126 = 301 steps),
+and both MCHPRS (`$env:RF_ORIGIN="612,80,612"; node run_spec.js
+specs\dot_matrix_16x16.json`) and official 1.20.4 (`$env:RF_TICK_RATE="500";
+node vanilla/run_vanilla_spec.js specs/dot_matrix_16x16.json --base
+9000,-60,4000`, 541 s) pass 2/2.
+
 Two vanilla facts changed the cell design late in M3-b:
 
 - **A redstone wire only weakly powers the block beside it, and a weakly powered
@@ -239,8 +258,14 @@ node vanilla\run_vanilla_spec.js specs\auto_seven_seg.json --base 5000,80,3000
 node vanilla\run_vanilla_spec.js specs\auto_add8.json     --base 7000,80,3000
 
 # P3 4x4 dot matrix (sequential: write bus, scan, rst; 200 ticks per step)
+$env:RF_ORIGIN = "612,80,612"
 node run_spec.js specs\dot_matrix_4x4.json
 node vanilla\run_vanilla_spec.js specs\dot_matrix_4x4.json --base 8000,80,3000
+
+# P3 16x16 dot matrix (23 inputs, 256 lamps, 800 ticks per step; glitch-free scan)
+node run_spec.js specs\dot_matrix_16x16.json
+$env:RF_TICK_RATE = "500"   # optional: same game ticks, shorter wall time
+node vanilla\run_vanilla_spec.js specs\dot_matrix_16x16.json --base 9000,-60,4000
 
 # offline physical evaluator: dust power, repeater locking, strong powering
 node vanilla\sim_strict.js specs\auto_seven_seg.json
@@ -284,7 +309,8 @@ cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\a
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder4.rf ..\redstone-harness\schems\auto_add4.schem ..\redstone-harness\specs\auto_add4.json
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder8.rf ..\redstone-harness\schems\auto_add8.schem ..\redstone-harness\specs\auto_add8.json
 node ..\redstone-harness\vanilla\gen_add8_cases.js ..\redstone-harness\specs\auto_add8.json
-cargo run -p redforge-core --example dot_matrix -- ..\redstone-harness\schems\dot_matrix_4x4.schem ..\redstone-harness\specs\dot_matrix_4x4.json
+cargo run --release -p redforge-core --example dot_matrix -- --size 4 -- ..\redstone-harness\schems\dot_matrix_4x4.schem ..\redstone-harness\specs\dot_matrix_4x4.json ..\redstone-harness\schems\dot_matrix_4x4.litematic
+cargo run --release -p redforge-core --example dot_matrix -- --size 16 -- ..\redstone-harness\schems\dot_matrix_16x16.schem ..\redstone-harness\specs\dot_matrix_16x16.json ..\redstone-harness\schems\dot_matrix_16x16.litematic
 ```
 
 `run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness
@@ -410,9 +436,17 @@ These matter for M3-b, not just for the harness.
   `vanilla/run_vanilla_spec.js` for the truth tables and `vanilla/features.js`
   for quasi-connectivity, update order, 0-tick, torch burnout and repeater
   locking.
-- `run_vanilla_spec.js` waits `ticks * 50 ms` because `/tick step` schedules
-  ticks and returns immediately. Do not shorten that wait: a lamp turns off
-  after a few ticks, and reading too early reports stale state.
+- `run_vanilla_spec.js` waits `ticks * 50 ms` by default because `/tick step`
+  schedules ticks and returns immediately. Setting `RF_TICK_RATE` (for example
+  `500`) temporarily raises `/tick rate` and waits by polling
+  `/time query gametime` until exactly the requested number of game ticks has
+  elapsed, then restores 20 TPS. The tick sequence is identical; only wall time
+  shrinks. Do not shorten the default wait: a lamp turns off after a few ticks,
+  and reading too early reports stale state.
+- `run_vanilla_spec.js` kills dropped item entities after clearing a board.
+  Clearing a large redstone board with `/fill ... air replace` drops its
+  components as items; without cleanup tens of thousands of stale items from
+  the 16×16 board tripped the server watchdog during case changes.
 - `run_vanilla_spec.js` clears the schematic box plus a four-block margin,
   because blocks left by an earlier, larger board can touch the new one and
   change its behaviour. This was a real false negative in M3-c: a stale 77-long
