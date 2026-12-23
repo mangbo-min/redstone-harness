@@ -59,6 +59,8 @@ Proven working:
 | `auto_deco45` | 46 NAND 4→4 binary→BCD helper | PASS 16/16 (vanilla) |
 | `auto_seven_seg` | 151 NAND 0–9 decoder, 687×4×146, 39 239 blocks | PASS 16/16 (vanilla) |
 | `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
+| `dot_matrix_4x4` | P3 4×4 frame buffer + Johnson scan, 9 inputs, 16 lamps, 200 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
+| `dot_matrix_16x16` | P3 16×16 frame buffer + glitch-free binary scan, 23 inputs, 256 lamps, 800 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
 | `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
 | `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
 | `dff_simple` | 9-gate DFF, capture on rising edge, hold while clock low | PASS 2/2 (MCHPRS + vanilla) |
