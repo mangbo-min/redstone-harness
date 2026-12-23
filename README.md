@@ -60,7 +60,7 @@ Proven working:
 | `auto_seven_seg` | 151 NAND 0–9 decoder, 687×4×146, 39 239 blocks | PASS 16/16 (vanilla) |
 | `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
 | `dot_matrix_4x4` | P3 4×4 frame buffer + Johnson scan, 9 inputs, 16 lamps, 200 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
-| `dot_matrix_16x16` | P3 16×16 frame buffer + glitch-free binary scan, 23 inputs, 256 lamps, 800 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
+| `dot_matrix_16x16` | P3 16×16 frame buffer + glitch-free binary scan, 23 inputs, 256 lamps, 400 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
 | `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
 | `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
 | `dff_simple` | 9-gate DFF, capture on rising edge, hold while clock low | PASS 2/2 (MCHPRS + vanilla) |
@@ -145,23 +145,26 @@ specs/dot_matrix_4x4.json --base 8000,80,3000`). Details are in the redforge P3
 report.
 
 `dot_matrix_16x16` is the 16×16 extension: 23 inputs (`clk`, `rst`, `we`,
-`addr[3:0]`, `data[15:0]`) and 256 lamps on a 295×4×409 board (76 395 blocks,
-134 nets). It uses a 4-bit synchronous binary scan counter with two-stage
+`addr[3:0]`, `data[15:0]`) and 256 lamps on a 334×4×405 board (71 624 blocks,
+166 nets). It uses a 4-bit synchronous binary scan counter with two-stage
 2→4 row/write predecoders. Because a binary counter can flip several bits at
 once, display latches are blanked by `disp_en` (a 14-stage inverter chain) and
 the DFF `lock_b` path has a 4-inverter delay buffer, so no row latch opens
-until the counter and predecoders settle. `rst` clears only the scan phase;
-hot paste can leave memory and display latches in arbitrary states, so each
-case starts with 84 initialization steps (83 with empty `expect`, then one
-all-off check): reset the scan counter, write zero to all 16 memory rows via
-the write bus, and scan one full ring to refresh every display latch. The
-longest routed path needs 800 ticks per step: MCHPRS fails at 200 ticks and
-official 1.20.4 fails at 400 ticks (`step #0.52`, row 1's five rightmost
-pixels). `specs/dot_matrix_16x16.json` has 2 cases (175 + 126 = 301 steps),
-and both MCHPRS (`$env:RF_ORIGIN="612,80,612"; node run_spec.js
+until the counter and predecoders settle. To cut the routed path delay, the
+pixel array is split into top/bottom and left/right halves around a central
+controller band, each row gets local display and write row-select NANDs in the
+central corridor, data levers sit above their columns, and control/address
+levers sit in the central gap. `rst` clears only the scan phase; hot paste can
+leave memory and display latches in arbitrary states, so each case starts with
+84 initialization steps (83 with empty `expect`, then one all-off check): reset
+the scan counter, write zero to all 16 memory rows via the write bus, and scan
+one full ring to refresh every display latch. The optimized layout settles in
+400 ticks per step on both MCHPRS and official 1.20.4.
+`specs/dot_matrix_16x16.json` has 2 cases (175 + 126 = 301 steps), and both
+MCHPRS (`$env:RF_ORIGIN="612,80,612"; node run_spec.js
 specs\dot_matrix_16x16.json`) and official 1.20.4 (`$env:RF_TICK_RATE="500";
 node vanilla/run_vanilla_spec.js specs/dot_matrix_16x16.json --base
-9000,-60,4000`, 541 s) pass 2/2.
+9000,-60,4000`, 285 s) pass 2/2.
 
 Two vanilla facts changed the cell design late in M3-b:
 
@@ -264,7 +267,7 @@ $env:RF_ORIGIN = "612,80,612"
 node run_spec.js specs\dot_matrix_4x4.json
 node vanilla\run_vanilla_spec.js specs\dot_matrix_4x4.json --base 8000,80,3000
 
-# P3 16x16 dot matrix (23 inputs, 256 lamps, 800 ticks per step; glitch-free scan)
+# P3 16x16 dot matrix (23 inputs, 256 lamps, 400 ticks per step; glitch-free scan)
 node run_spec.js specs\dot_matrix_16x16.json
 $env:RF_TICK_RATE = "500"   # optional: same game ticks, shorter wall time
 node vanilla\run_vanilla_spec.js specs\dot_matrix_16x16.json --base 9000,-60,4000
