@@ -22,6 +22,15 @@ const HOST = process.env.VANILLA_HOST || '127.0.0.1'
 const PORT = Number(process.env.VANILLA_PORT || 25565)
 const RCON_PORT = Number(process.env.VANILLA_RCON_PORT || 25575)
 const RCON_PASSWORD = process.env.VANILLA_RCON_PASSWORD || 'redforge'
+for (const [label, value, raw] of [
+  ['VANILLA_PORT', PORT, process.env.VANILLA_PORT],
+  ['VANILLA_RCON_PORT', RCON_PORT, process.env.VANILLA_RCON_PORT],
+]) {
+  if (!Number.isInteger(value) || value < 1 || value > 65535) {
+    console.error(`[fatal] invalid ${label}: ${raw}`)
+    process.exit(2)
+  }
+}
 
 const SPEC_PATH = process.argv[2]
 if (!SPEC_PATH) {
@@ -37,23 +46,53 @@ if (!SPEC_PATH) {
 // is identical to 20 TPS, only wall time shrinks; leaving the env var unset
 // keeps the original 20 TPS + fixed-sleep behavior.
 const TICK_RATE = Number(process.env.RF_TICK_RATE || 0)
+if (!Number.isFinite(TICK_RATE) || TICK_RATE < 0) {
+  console.error(`[fatal] invalid RF_TICK_RATE: ${process.env.RF_TICK_RATE}`)
+  process.exit(2)
+}
 
-const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'))
+let spec
+try {
+  spec = JSON.parse(fs.readFileSync(path.resolve(SPEC_PATH), 'utf8'))
+} catch (err) {
+  console.error(`[fatal] cannot read spec ${SPEC_PATH}: ${err.message}`)
+  process.exit(2)
+}
+if (!spec || typeof spec.schematic !== 'string' || !Array.isArray(spec.cases) || spec.cases.length === 0) {
+  console.error('[fatal] spec must contain a schematic path and at least one case')
+  process.exit(2)
+}
 const schemPath = path.isAbsolute(spec.schematic)
   ? spec.schematic
   : path.join(__dirname, '..', 'schems', spec.schematic)
+if (!fs.existsSync(schemPath)) {
+  console.error(`[fatal] schematic not found: ${schemPath}`)
+  process.exit(2)
+}
 
 // Base is the schematic origin. Put it far from spawn so nothing interferes.
 let BASE = { x: 1000, y: -60, z: 1000 }
 const baseArg = process.argv.indexOf('--base')
 if (baseArg > 0) {
-  const [x, y, z] = process.argv[baseArg + 1].split(',').map(Number)
-  BASE = { x, y, z }
+  const raw = process.argv[baseArg + 1]
+  const parts = raw ? raw.split(',').map(Number) : []
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    console.error(`[fatal] invalid --base (expected x,y,z): ${raw}`)
+    process.exit(2)
+  }
+  BASE = { x: parts[0], y: parts[1], z: parts[2] }
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const boolOf = (v) => v === true || v === 'true'
 const say = (...a) => console.log(a.join(' '))
+const withTimeout = (promise, ms, label) => {
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
 
 // Placeholder that is replaced once we know the schematic size.
 let SCHEM = null
@@ -67,8 +106,23 @@ const bot = mineflayer.createBot({
   auth: 'offline',
 })
 
-bot.on('kicked', (r) => say('[kicked]', JSON.stringify(r)))
-bot.on('error', (e) => say('[error]', e.message))
+let shuttingDown = false
+let botFatal = null
+bot.on('kicked', (r) => {
+  say('[kicked]', JSON.stringify(r))
+  if (!shuttingDown) botFatal = new Error(`bot kicked: ${JSON.stringify(r)}`)
+})
+bot.on('error', (e) => {
+  say('[error]', e.message)
+  if (!shuttingDown && !botFatal) botFatal = e
+})
+bot.on('end', () => {
+  if (!shuttingDown && !botFatal) botFatal = new Error('bot disconnected')
+})
+
+function checkBot() {
+  if (botFatal) throw botFatal
+}
 
 async function cmd(command) {
   const reply = await rcon.send(command)
@@ -261,15 +315,67 @@ async function step(ticks) {
   await sleep(ticks * 50 + 500)
 }
 
-;(async () => {
-  await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('login timeout')), 30000)
-    bot.once('login', () => {
+let rconReady = false
+let forcedChunks = []
+let cleaned = false
+
+async function cleanup() {
+  if (cleaned) return
+  cleaned = true
+  shuttingDown = true
+  if (rconReady) {
+    try {
+      if (TICK_RATE > 0) await cmd('tick rate 20')
+    } catch {}
+    try {
+      await cmd('tick unfreeze')
+    } catch {}
+    for (const [fx1, fz1, fx2, fz2] of forcedChunks) {
+      try {
+        await cmd(`forceload remove ${fx1} ${fz1} ${fx2} ${fz2}`)
+      } catch {}
+    }
+  }
+  try {
+    rcon.close()
+  } catch {}
+  try {
+    bot.quit()
+  } catch {}
+}
+
+function loginBot() {
+  return new Promise((resolve, reject) => {
+    let settled = false
+    const finish = (err) => {
+      if (settled) return
+      settled = true
       clearTimeout(timer)
-      resolve()
-    })
+      bot.removeListener('login', onLogin)
+      bot.removeListener('kicked', onKicked)
+      bot.removeListener('error', onError)
+      bot.removeListener('end', onEnd)
+      if (err) reject(err)
+      else resolve()
+    }
+    const onLogin = () => finish()
+    const onKicked = (reason) =>
+      finish(new Error(`bot kicked during login: ${JSON.stringify(reason)}`))
+    const onError = (err) => finish(err)
+    const onEnd = () => finish(new Error('bot connection closed during login'))
+    const timer = setTimeout(() => finish(new Error('login timeout')), 30000)
+    bot.once('login', onLogin)
+    bot.once('kicked', onKicked)
+    bot.once('error', onError)
+    bot.once('end', onEnd)
   })
+}
+
+async function main() {
+  await loginBot()
+  checkBot()
   await rcon.connect()
+  rconReady = true
   SCHEM = await loadSchematic(schemPath)
   say(`[schem] ${path.basename(schemPath)} ${SCHEM.width}x${SCHEM.height}x${SCHEM.length} dataVersion=${SCHEM.dataVersion}`)
 
@@ -300,12 +406,15 @@ async function step(ticks) {
   }
   for (const [fx1, fz1, fx2, fz2] of forced) {
     await cmd(`forceload add ${fx1} ${fz1} ${fx2} ${fz2}`)
+    forcedChunks.push([fx1, fz1, fx2, fz2])
   }
 
   const mid = world([Math.floor(SCHEM.width / 2), SCHEM.height + 6, Math.floor(SCHEM.length / 2)])
   await cmd(`tp ${bot.username} ${mid.x} ${mid.y} ${mid.z}`)
   await sleep(1500)
-  await bot.waitForChunksToLoad()
+  checkBot()
+  await withTimeout(bot.waitForChunksToLoad(), 30000, 'chunk load')
+  checkBot()
 
   await cmd('tick freeze')
   if (TICK_RATE > 0) {
@@ -320,7 +429,8 @@ async function step(ticks) {
   // setblock。时序板不要开这个开关（`reuseBoard` 默认 false）。
   const reuseBoard = spec.reuseBoard === true
   let placed = 0
-  for (const [index, testCase] of (spec.cases || []).entries()) {
+  for (const [index, testCase] of spec.cases.entries()) {
+    checkBot()
     if (!reuseBoard || index === 0) {
       await clearVolume()
       placed = await placeAll()
@@ -331,6 +441,7 @@ async function step(ticks) {
       const stepResults = []
       const actual = {}
       for (const [si, seqStep] of testCase.steps.entries()) {
+        checkBot()
         for (const [name, want] of Object.entries(seqStep.inputs || {})) {
           const def = spec.inputs[name]
           if (!def) throw new Error(`case ${index} step ${si}: unknown input ${name}`)
@@ -380,27 +491,27 @@ async function step(ticks) {
     )
   }
 
-  if (TICK_RATE > 0) await cmd('tick rate 20')
-  await cmd('tick unfreeze')
-  for (const [fx1, fz1, fx2, fz2] of forced) {
-    await cmd(`forceload remove ${fx1} ${fz1} ${fx2} ${fz2}`)
-  }
-
   const passed = results.filter((r) => r.pass).length
   const ok = results.length > 0 && passed === results.length
   say(`[result] ${ok ? 'PASS' : 'FAIL'} ${passed}/${results.length}`)
   say(`[json] ${JSON.stringify({ name: spec.name, passed, total: results.length, ok })}`)
+  return ok ? 0 : 1
+}
 
-  rcon.close()
-  bot.quit()
-  setTimeout(() => process.exit(ok ? 0 : 1), 300)
-})().catch(async (e) => {
-  say('[fatal]', e.stack || e.message)
+;(async () => {
+  let exitCode = 2
   try {
-    if (TICK_RATE > 0) await cmd('tick rate 20')
-    await cmd('tick unfreeze')
-  } catch {}
-  rcon.close()
-  bot.quit()
-  setTimeout(() => process.exit(2), 300)
-})
+    exitCode = await main()
+  } catch (e) {
+    say('[fatal]', e.stack || e.message)
+    exitCode = 2
+  } finally {
+    // Cleanup is best-effort and bounded: if the server is hung, do not let a
+    // long list of RCON timeouts keep the runner alive forever.
+    try {
+      await withTimeout(cleanup(), 20000, 'cleanup')
+    } catch {}
+  }
+  await sleep(300)
+  process.exit(exitCode)
+})()

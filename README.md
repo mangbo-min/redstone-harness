@@ -318,9 +318,42 @@ cargo run --release -p redforge-core --example dot_matrix -- --size 4 -- ..\reds
 cargo run --release -p redforge-core --example dot_matrix -- --size 16 -- ..\redstone-harness\schems\dot_matrix_16x16.schem ..\redstone-harness\specs\dot_matrix_16x16.json ..\redstone-harness\schems\dot_matrix_16x16.litematic
 ```
 
-`run_spec.js` exit codes: `0` truth table matched, `1` mismatch, `2` harness
-error. `run_all.js` compares that verdict with the spec's `expect` field, so a
-passing broken circuit is reported as `BAD`.
+`run_spec.js` and `vanilla/run_vanilla_spec.js` use the same exit codes: `0` truth
+table matched, `1` mismatch, `2` harness or spec error. Spec errors include a
+missing/unparseable spec, a missing schematic, an invalid `--base`/origin/port or
+tick-rate setting, and any connection/login/timeout failure while running.
+
+`run_all.js` compares that verdict with each spec's `expect` field, so a passing
+broken circuit is reported as `BAD`. Child spawn failures, signal termination,
+timeouts and exit codes outside `0/1/2` are recorded as `error`, never as pass or
+fail. It exits `0` only when every spec behaves as expected, `1` when any spec is
+unexpected, and `2` on a harness/setup error.
+
+### Failure handling and cleanup
+
+- **MCHPRS runner (`run_spec.js`):** waits at most 20 s for player login and fails
+  fast on `kicked`, `error`, `end` or timeout; lever activation has a 5 s timeout;
+  reading an unloaded output retries for at most 3 s; shutdown is idempotent and
+  any disconnect/kick during the run aborts with exit code `2`.
+- **Vanilla runner (`vanilla/run_vanilla_spec.js`):** player login times out after
+  30 s; RCON connect, login and command timeouts are 10 s, 5 s and 15 s. A socket
+  error/close or timeout rejects every pending RCON request and clears its timer.
+  Auth failure is reported as an RCON login error. Whatever happens, the `finally`
+  cleanup restores `/tick rate 20` if accelerated, runs `/tick unfreeze`, removes
+  every forceloaded chunk it added, closes RCON and quits the bot before the
+  process exits with `0/1/2` (cleanup is bounded to 20 s so a hung server cannot
+  keep the runner alive).
+- **Batch runner (`run_all.js`):** probes the port with a 1 s timeout; if nothing is
+  listening it starts the local `mchprs.exe` (output appends to `server.log`),
+  detects spawn errors or an early exit, and stops only the server it spawned, in
+  `finally` and on `SIGINT`/`SIGTERM` (`taskkill /T /F` on Windows, process-group
+  `SIGTERM` elsewhere). Pass `--keep-server` or set `RF_KEEP_SERVER=1` to leave a
+  spawned server running. Each spec gets a fresh `RF_ORIGIN` and a 10 min
+  `spawnSync` timeout. A pre-existing server on the port is never stopped.
+- **Vanilla feature checks (`vanilla/features.js`):** validates the RCON port,
+  unfreezes ticks, removes its forceloaded region and closes RCON in `finally`;
+  exits `0` when all checks pass, `1` on a failed check, and `2` on a harness
+  error.
 
 ## Spec format
 

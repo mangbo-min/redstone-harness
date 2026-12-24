@@ -14,13 +14,27 @@ const mineflayer = require('mineflayer')
 
 const HOST = process.env.MCHPRS_HOST || '127.0.0.1'
 const PORT = Number(process.env.MCHPRS_PORT || 25565)
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  console.error(`[fatal] invalid MCHPRS_PORT: ${process.env.MCHPRS_PORT}`)
+  process.exit(2)
+}
 const SPEC_PATH = process.argv[2]
 if (!SPEC_PATH) {
   console.error('usage: node run_spec.js <spec.json>')
   process.exit(2)
 }
 
-const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'))
+let spec
+try {
+  spec = JSON.parse(fs.readFileSync(path.resolve(SPEC_PATH), 'utf8'))
+} catch (e) {
+  console.error(`[fatal] cannot read spec ${SPEC_PATH}: ${e.message}`)
+  process.exit(2)
+}
+if (!spec || typeof spec.schematic !== 'string' || !Array.isArray(spec.cases) || spec.cases.length === 0) {
+  console.error('[fatal] spec must contain a schematic path and at least one case')
+  process.exit(2)
+}
 const schemPath = path.isAbsolute(spec.schematic)
   ? spec.schematic
   : path.join(__dirname, 'schems', spec.schematic)
@@ -32,8 +46,17 @@ const schemName = path.basename(schemPath)
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const boolOf = (v) => v === true || v === 'true'
+const withTimeout = (promise, ms, label) => {
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
 
 const say = (...a) => console.log(a.join(' '))
+let fatalError = null
+let quitting = false
 const bot = mineflayer.createBot({
   host: HOST,
   port: PORT,
@@ -43,12 +66,35 @@ const bot = mineflayer.createBot({
 })
 
 bot.on('message', (m) => say('[chat]', m.toString()))
-bot.on('kicked', (r) => say('[kicked]', JSON.stringify(r)))
-bot.on('error', (e) => say('[error]', e.stack || e.message))
+bot.on('kicked', (r) => {
+  const reason = JSON.stringify(r)
+  say('[kicked]', reason)
+  if (!quitting) fatalError = new Error(`bot kicked: ${reason}`)
+})
+bot.on('error', (e) => {
+  say('[error]', e.stack || e.message)
+  if (!quitting) fatalError = e
+})
+bot.on('end', () => {
+  if (!quitting && !fatalError) fatalError = new Error('bot disconnected')
+})
+
+function checkBot() {
+  if (fatalError) throw fatalError
+}
+
+async function shutdown() {
+  if (quitting) return
+  quitting = true
+  try {
+    bot.quit()
+  } catch {}
+}
 
 async function waitGround(ms = 15000) {
   const start = Date.now()
   while (Date.now() - start < ms) {
+    checkBot()
     if (bot.entity && bot.entity.onGround) return true
     await sleep(100)
   }
@@ -83,37 +129,46 @@ async function readOutput(base, name, def) {
   // Allow up to 3 s: after a padded clear + teleport the client may need to
   // re-receive the plot chunks before block properties become visible.
   for (let i = 0; i < 30; i++) {
+    checkBot()
     const v = readValue(blockAt(base, def.pos), def.type)
     if (v !== null) return v
     await sleep(100)
   }
-  return null
+  throw new Error(`output ${name} not loaded at ${JSON.stringify(def.pos)}`)
 }
 
 async function setInput(base, name, def, desired) {
+  checkBot()
   if (def.type !== 'lever') throw new Error(`unsupported input type: ${def.type}`)
   const block = blockAt(base, def.pos)
-  if (!block) throw new Error(`input ${name} not loaded at ${def.pos}`)
-  const current = boolOf(block.getProperties().powered)
+  if (!block) throw new Error(`input ${name} not loaded at ${JSON.stringify(def.pos)}`)
+  const props = block.getProperties ? block.getProperties() : {}
+  if (props.powered === undefined) throw new Error(`input ${name} is not a lever at ${JSON.stringify(def.pos)}`)
+  const current = boolOf(props.powered)
   if (current === desired) return
-  await bot.activateBlock(block)
+  await withTimeout(bot.activateBlock(block), 5000, `activate input ${name}`)
   // The client cache can lag behind the server right after a paste. Poll for
   // the new state instead of reading once 150 ms later and giving up.
   let after = current
   for (let i = 0; i < 15; i++) {
     await sleep(100)
-    after = boolOf(blockAt(base, def.pos).getProperties().powered)
+    checkBot()
+    const now = blockAt(base, def.pos)
+    const nowProps = now && now.getProperties ? now.getProperties() : {}
+    after = boolOf(nowProps.powered)
     if (after === desired) return
   }
   throw new Error(`failed to set ${name}: wanted ${desired}, got ${after}`)
 }
 
 async function paste(base, settleTicks) {
+  checkBot()
   bot.chat('//paste -u')
   await sleep(1200)
   try {
-    await bot.waitForChunksToLoad()
+    await withTimeout(bot.waitForChunksToLoad(), 8000, 'chunk load')
   } catch {}
+  checkBot()
   if (settleTicks > 0) {
     bot.chat(`/radvance ${settleTicks}`)
     await sleep(500)
@@ -121,14 +176,33 @@ async function paste(base, settleTicks) {
 }
 
 ;(async () => {
+  let code = 2
+  try {
   await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('login timeout')), 20000)
-    bot.once('login', () => {
+    let done = false
+    const finish = (err) => {
+      if (done) return
+      done = true
       clearTimeout(timer)
-      resolve()
-    })
+      bot.removeListener('login', onLogin)
+      bot.removeListener('kicked', onKicked)
+      bot.removeListener('error', onError)
+      bot.removeListener('end', onEnd)
+      if (err) reject(err)
+      else resolve()
+    }
+    const onLogin = () => finish()
+    const onKicked = (r) => finish(new Error(`kicked during login: ${JSON.stringify(r)}`))
+    const onError = (e) => finish(e)
+    const onEnd = () => finish(new Error('connection closed during login'))
+    const timer = setTimeout(() => finish(new Error('login timeout')), 20000)
+    bot.once('login', onLogin)
+    bot.once('kicked', onKicked)
+    bot.once('error', onError)
+    bot.once('end', onEnd)
   })
   await sleep(1500)
+  checkBot()
   bot.chat('/rtps 0')
   bot.chat('/gamemode creative')
   await sleep(300)
@@ -138,7 +212,11 @@ async function paste(base, settleTicks) {
   if (originRaw) {
     // Large auto-generated boards exceed MCHPRS's default plot region; a spec
     // can pin a clean origin instead. Coordinates are absolute.
-    const [x, y, z] = originRaw.split(',').map(Number)
+    const parts = originRaw.split(',').map(Number)
+    if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+      throw new Error(`invalid origin: ${originRaw}`)
+    }
+    const [x, y, z] = parts
     bot.chat(`/tp ${x} ${y} ${z}`)
   } else {
     bot.chat('/plot middle')
@@ -155,6 +233,7 @@ async function paste(base, settleTicks) {
 
   const results = []
   for (const [index, testCase] of (spec.cases || []).entries()) {
+    checkBot()
     // Reset by re-pasting: the schematic includes air, so it clears its own
     // volume. run_all gives every spec a fresh origin; avoid reusing one
     // origin for boards of different sizes, or stale neighbours can couple.
@@ -166,6 +245,7 @@ async function paste(base, settleTicks) {
       const stepResults = []
       const actual = {}
       for (const [si, step] of testCase.steps.entries()) {
+        checkBot()
         for (const [name, want] of Object.entries(step.inputs || {})) {
           const def = spec.inputs[name]
           if (!def) throw new Error(`case ${index} step ${si}: unknown input ${name}`)
@@ -223,10 +303,12 @@ async function paste(base, settleTicks) {
   const ok = results.length > 0 && passed === results.length
   say(`[result] ${ok ? 'PASS' : 'FAIL'} ${passed}/${results.length}`)
   say(`[json] ${JSON.stringify({ name: spec.name, passed, total: results.length, ok })}`)
-
-  bot.quit()
-  setTimeout(() => process.exit(ok ? 0 : 1), 300)
-})().catch((e) => {
-  say('[fatal]', e.stack || e.message)
-  process.exit(2)
-})
+  code = ok ? 0 : 1
+  } catch (e) {
+    say('[fatal]', e.stack || e.message)
+    code = 2
+  } finally {
+    await shutdown()
+  }
+  setTimeout(() => process.exit(code), 300)
+})()

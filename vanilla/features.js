@@ -20,15 +20,38 @@ const { Rcon } = require('./rcon')
 const HOST = process.env.VANILLA_HOST || '127.0.0.1'
 const PORT = Number(process.env.VANILLA_RCON_PORT || 25575)
 const PASSWORD = process.env.VANILLA_RCON_PASSWORD || 'redforge'
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  console.error(`[fatal] invalid VANILLA_RCON_PORT: ${process.env.VANILLA_RCON_PORT}`)
+  process.exit(2)
+}
 
 // Far away from the full-adder acceptance area (1000, 1000).
 const BASE = { x: 2000, y: -60, z: 2000 }
+const FORCELOAD = [BASE.x - 8, BASE.z - 10, BASE.x + 56, BASE.z + 12]
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-let rcon
+let rcon = null
+let rconReady = false
+let cleaned = false
 let passed = 0
 let failed = 0
+
+async function cleanup() {
+  if (cleaned) return
+  cleaned = true
+  if (rconReady) {
+    try {
+      await cmd('tick unfreeze')
+    } catch {}
+    try {
+      await cmd(`forceload remove ${FORCELOAD.join(' ')}`)
+    } catch {}
+  }
+  try {
+    if (rcon) rcon.close()
+  } catch {}
+}
 
 const pos = (dx, dy, dz) => `${BASE.x + dx} ${BASE.y + dy} ${BASE.z + dz}`
 
@@ -199,10 +222,11 @@ async function testRepeaterLock() {
 async function main() {
   rcon = new Rcon({ host: HOST, port: PORT, password: PASSWORD })
   await rcon.connect()
+  rconReady = true
   await cmd('gamerule doDaylightCycle false')
   await cmd('gamerule randomTickSpeed 0')
   await cmd('gamerule doMobSpawning false')
-  await cmd(`forceload add ${BASE.x - 8} ${BASE.z - 10} ${BASE.x + 56} ${BASE.z + 12}`)
+  await cmd(`forceload add ${FORCELOAD.join(' ')}`)
   await cmd('tick freeze')
   await resetBoard()
 
@@ -212,14 +236,20 @@ async function main() {
   await testTorchBurnout()
   await testRepeaterLock()
 
-  await cmd('tick unfreeze')
-  await cmd(`forceload remove ${BASE.x - 8} ${BASE.z - 10} ${BASE.x + 56} ${BASE.z + 12}`)
-  rcon.close()
   console.log(`\n[features] ${passed}/${passed + failed} checks passed`)
-  process.exit(failed === 0 ? 0 : 1)
+  return failed === 0 ? 0 : 1
 }
 
-main().catch((e) => {
-  console.error('[fatal]', e.stack || e.message)
-  process.exit(2)
-})
+;(async () => {
+  let exitCode = 2
+  try {
+    exitCode = await main()
+  } catch (e) {
+    console.error('[fatal]', e.stack || e.message)
+    exitCode = 2
+  } finally {
+    await cleanup()
+  }
+  await sleep(300)
+  process.exit(exitCode)
+})()
