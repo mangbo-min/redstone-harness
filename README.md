@@ -60,6 +60,7 @@ Proven working:
 | `auto_seven_seg` | 151 NAND 0–9 decoder, 687×4×146, 39 239 blocks | PASS 16/16 (vanilla) |
 | `auto_seven_seg_kit` | 7-segment lamp kit, 7 inputs wired straight to a–g lamps | PASS 18/18 (MCHPRS + vanilla) |
 | `dot_matrix_4x4` | P3 4×4 frame buffer + Johnson scan, 9 inputs, 16 lamps, 200 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
+| `dot_matrix_8x8` | P3 8×8 frame buffer + 3-bit binary scan, 14 inputs, 64 lamps, 400 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
 | `dot_matrix_16x16` | P3 16×16 frame buffer + glitch-free binary scan, 23 inputs, 256 lamps, 400 ticks/step | PASS 2/2 (MCHPRS + vanilla) |
 | `register1` | 1-bit register, async reset, edge captured step-by-step | PASS 3/3 (MCHPRS + vanilla) |
 | `counter1` | 1-bit toggle counter, sync reset, `q <= ~q` feedback | PASS 2/2 (MCHPRS + vanilla) |
@@ -143,6 +144,21 @@ about 120 ticks, so both cases use `ticks: 200` per step. It passes 2/2 on MCHPR
 and official 1.20.4 (`node vanilla/run_vanilla_spec.js
 specs/dot_matrix_4x4.json --base 8000,80,3000`). Details are in the redforge P3
 report.
+
+`dot_matrix_8x8` is the 8×8 extension: 14 inputs (`clk`, `rst`, `we`,
+`addr[2:0]`, `data[7:0]`) and 64 lamps on a 271×4×341 board (34 617 blocks,
+104 nets). It reuses the 16×16 split low-latency floorplan core on the first
+four top/bottom rows and left/right columns, with a 3-bit synchronous binary
+scan counter, low-pair 2→4 row/write predecoders, high-bit `disp_en` / `we`
+gating, the same 14-stage blanking chain, and 3 DFFs + 55 standard gates.
+Each case starts with 43 clear steps (42 unchecked, then one all-off check):
+reset the counter, write zero to all 8 memory rows via the write bus, and
+scan one full ring to refresh every display latch. `specs/dot_matrix_8x8.json`
+has 2 cases (95 + 70 = 165 steps) at 400 ticks per step, and both MCHPRS
+(`$env:RF_ORIGIN="612,80,612"; node run_spec.js specs\dot_matrix_8x8.json`)
+and official 1.20.4 (`$env:RF_TICK_RATE="500"; node
+vanilla/run_vanilla_spec.js specs/dot_matrix_8x8.json --base 10000,-60,4000`,
+181 s) pass 2/2.
 
 `dot_matrix_16x16` is the 16×16 extension: 23 inputs (`clk`, `rst`, `we`,
 `addr[3:0]`, `data[15:0]`) and 256 lamps on a 334×4×405 board (71 624 blocks,
@@ -267,6 +283,11 @@ $env:RF_ORIGIN = "612,80,612"
 node run_spec.js specs\dot_matrix_4x4.json
 node vanilla\run_vanilla_spec.js specs\dot_matrix_4x4.json --base 8000,80,3000
 
+# P3 8x8 dot matrix (14 inputs, 64 lamps, 400 ticks per step; binary scan)
+node run_spec.js specs\dot_matrix_8x8.json
+$env:RF_TICK_RATE = "500"   # optional: same game ticks, shorter wall time
+node vanilla\run_vanilla_spec.js specs\dot_matrix_8x8.json --base 10000,-60,4000
+
 # P3 16x16 dot matrix (23 inputs, 256 lamps, 400 ticks per step; glitch-free scan)
 node run_spec.js specs\dot_matrix_16x16.json
 $env:RF_TICK_RATE = "500"   # optional: same game ticks, shorter wall time
@@ -315,6 +336,7 @@ cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\a
 cargo run -p redforge-core --example physical_from_dsl -- ..\redforge\examples\adder8.rf ..\redstone-harness\schems\auto_add8.schem ..\redstone-harness\specs\auto_add8.json
 node ..\redstone-harness\vanilla\gen_add8_cases.js ..\redstone-harness\specs\auto_add8.json
 cargo run --release -p redforge-core --example dot_matrix -- --size 4 -- ..\redstone-harness\schems\dot_matrix_4x4.schem ..\redstone-harness\specs\dot_matrix_4x4.json ..\redstone-harness\schems\dot_matrix_4x4.litematic
+cargo run --release -p redforge-core --example dot_matrix -- --size 8 -- ..\redstone-harness\schems\dot_matrix_8x8.schem ..\redstone-harness\specs\dot_matrix_8x8.json ..\redstone-harness\schems\dot_matrix_8x8.litematic
 cargo run --release -p redforge-core --example dot_matrix -- --size 16 -- ..\redstone-harness\schems\dot_matrix_16x16.schem ..\redstone-harness\specs\dot_matrix_16x16.json ..\redstone-harness\schems\dot_matrix_16x16.litematic
 ```
 
